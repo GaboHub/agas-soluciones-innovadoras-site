@@ -12,21 +12,21 @@ Sora para los titulares e Inter para el texto de apoyo. Cada uso se ubica con
 | Archivo | Uso | Tamaño |
 | :--- | :--- | :--- |
 | `avatar.png` | Foto de perfil de Instagram y del resto de las redes | 1080×1080 px |
-| `carrusel-presentacion-1.png` … `-6.png` | Post de presentación de la tienda, en carrusel | 1080×1350 px c/u |
+| `carrusel-presentacion-1.png` … `-7.png` | Post de presentación de la tienda, en carrusel | 1080×1350 px c/u |
 
 El avatar no lleva la baldosa redondeada del logo: las redes recortan la foto de
 perfil en círculo y ese recorte se comería justo las esquinas `rounded-[26%]`
 que son la firma AGAS, así que va el monograma solo sobre el degradado, medido
 para caer entero dentro del círculo.
 
-**Las seis láminas del carrusel se publican en orden, de la 1 a la 6.** No son
-intercambiables: cuentan una secuencia (marca → quiénes somos → las tres
+**Las siete láminas del carrusel se publican en orden, de la 1 a la 7.** No son
+intercambiables: cuentan una secuencia (marca → quiénes somos → las cuatro
 categorías → compra segura), la barra de progreso del pie marca la posición de
 cada una, y las baldosas decorativas cruzan los cortes entre láminas para que la
 decoración se lea continua al deslizar. Publicadas en otro orden, se nota.
 
 `primera-publicacion/` guarda el paquete de la primera publicación de Instagram:
-una copia instantánea de las seis láminas tal como salieron al aire más el
+una copia instantánea de las láminas tal como salieron al aire más el
 caption listo para pegar (ver su propio `README.md`); esa carpeta no se
 regenera con el script.
 
@@ -36,7 +36,7 @@ regenera con el script.
 node scripts/generar-marca-redes.mjs
 ```
 
-El script vuelve a producir los siete archivos de esta carpeta e imprime las
+El script vuelve a producir los ocho archivos de esta carpeta e imprime las
 dimensiones de cada salida al terminar; verifica además que ninguno pase de
 10 MB y aborta si alguna dimensión no da. No se editan a mano: un cambio de
 paleta se hace en el script, y un cambio de textos o de cifras en
@@ -50,9 +50,9 @@ idénticos:
 md5sum marca/redes/*.png > /tmp/antes.txt && node scripts/generar-marca-redes.mjs && md5sum -c /tmp/antes.txt
 ```
 
-**Los conteos de productos quedan horneados en las láminas 3, 4 y 5.** Son dato
-perecedero: al 2026-08-14 son 14 en Nintendo Switch, 7 en PlayStation 5 y 2 en
-Audio, recontables con
+**Los conteos de productos quedan horneados en las láminas 3 a 6.** Son dato
+perecedero: al 2026-11-26 son 19, 8, 3 y 3 (en el orden de `site.json`),
+recontables con
 
 ```sh
 node -e "require('./src/data/site.json').categorias.forEach(c => console.log(c.slug, c.productos.length))"
@@ -65,7 +65,10 @@ la red social no se actualiza solo, y ninguna suite del repo lo revisa.
 Necesita las fuentes convertidas de `marca/fuentes/` —`Sora-SemiBold.ttf`,
 `Sora-Bold.ttf` e `Inter-Regular.ttf`—; sin ellas el script aborta en vez de
 caer a una tipografía de sistema. También aborta si el catálogo deja de tener
-exactamente 3 categorías, porque el reparto de las seis láminas lo asume.
+exactamente 4 categorías, porque el reparto de las siete láminas lo asume.
+En los bloques de texto de una lámina, ninguna línea salvo la última termina en
+una palabra de una o dos letras ("Cables / y adaptadores", nunca "Cables y /
+adaptadores").
 
 Esta carpeta NO forma parte del build del sitio: Astro solo publica `src/` y
 `public/`, así que nada de `marca/` llega a `dist/` ni al deploy.

@@ -25,8 +25,12 @@ cambiaron conteos por categoría) → gates → cierre documental. Contratos en
   `POST /api/inventory/listings/sync`. Para comprobar que está al día,
   comparar `SELECT ml_item_id FROM listing WHERE status='active'` contra
   `GET /users/{seller_id}/items/search?status=active` (con el token vigente).
-- `pg-dev` puede estar detenido: `docker start pg-dev`.
-- `python3` del sistema con el paquete `requests` instalado: `npm run barrido`
+- `pg-dev` puede estar detenido: `docker start pg-dev`; mientras esté detenido,
+  `agas-app-tunnel` queda en bucle de reinicio hasta que `pg-dev` arranque.
+- El token de `ml_account` está cifrado (`enc:v1:`, AES-256-GCM): el barrido lo
+  descifra en memoria con `AGAS_ML_TOKEN_CIPHER_KEY` del `.env`, la misma clave
+  que `ML_TOKEN_CIPHER_KEY` de `../mi-app-ml/agas-app-ml-back/.env`.
+- `python3` del sistema con los paquetes `requests` y `cryptography`: `npm run barrido`
   corre `python3` directo, no el `.venv` que `npm run test:py` crea desde
   `requirements-dev.txt`.
 - `.env` en la raíz, copiado de `.env.example`
@@ -46,9 +50,22 @@ en un puerto libre con las escrituras a Mercado Libre apagadas, desde
 SERVER_PORT=<libre> INVENTORY_ML_WRITES_ENABLED=false ./mvnw -q -o spring-boot:run
 curl -c cookie.txt -X POST localhost:<libre>/api/auth/dev-login \
   -H 'Content-Type: application/json' -d '{"mlUserId":3016787556}'
-curl -b cookie.txt -X POST localhost:<libre>/api/oauth/refresh
-curl -b cookie.txt -X POST localhost:<libre>/api/inventory/listings/sync
+curl -b cookie.txt -X POST localhost:<libre>/api/oauth/refresh \
+  -H 'X-Account-Id: <id de ml_account>'
+curl -b cookie.txt -X POST localhost:<libre>/api/inventory/listings/sync \
+  -H 'X-Account-Id: <id de ml_account>'
 ```
+
+`/api/oauth/refresh` y `/api/inventory/listings/sync` exigen `X-Account-Id`
+(1 para AGAS).
+
+**Familias virtuales.** Un producto con variantes publicado como publicaciones
+separadas necesita su `virtual_family` en `mi-app-ml`; el usuario las crea en
+producción. Para traerlas a `pg-dev`: leer producción con un `cloud-sql-proxy`
+efímero (mismo mecanismo que `../mi-app-ml/.claude/skills/ml-writes/ml-writes.sh`,
+con `PGOPTIONS='-c default_transaction_read_only=on'`) y copiarlas a `pg-dev`
+uniendo por `ml_item_id`. Sin familia, el barrido escribe cada variante como
+suelta y el generador crea una ficha por variante.
 
 Después se apaga ese backend por su PID exacto.
 
@@ -70,9 +87,10 @@ publicaciones de la base no vino vacío y no hubo errores en la corrida; si
 hubo errores, la poda se omite y el resumen lo dice — hay que reintentar el
 barrido antes de confiar en que `publicaciones/` está limpio.
 
-Una respuesta de reseñas distinta de 200 salvo 403/404 (típicamente 429 por
-límite de tasa) cuenta como error y omite la poda: reintentar el barrido hasta
-`Errores: 0`.
+Ante 429 el barrido reintenta hasta 6 veces con esperas de 2 a 32 s. Una
+respuesta de reseñas distinta de 200 salvo 403/404 que persista tras los
+reintentos cuenta como error y omite la poda: esperar y repetir el barrido
+completo hasta `Errores: 0`.
 
 Desde un worktree no hay `.env`: exportar las variables `AGAS_*` en el shell,
 con `AGAS_CONTEXT_DIR` absoluto.
@@ -131,7 +149,12 @@ el mismo cambio:
   caracteres) para el producto nuevo. Nunca afirmar estrellas o cantidad de
   reseñas que el frontmatter de la ficha no respalde (una publicación de
   catálogo sin reseñas propias no hereda las de otra).
-- El hook de pre-commit corre `npm test` completo: el commit del refresco
+- Categoría nueva, además de `REGLAS_CATEGORIA` y `site.json`:
+  `content/paginas/<slug>.md`, glifo en `src/components/GlifoCategoria.astro`,
+  revisar la grilla de la home, rediseñar el carrusel de redes (layout fijo al
+  número de categorías, con maqueta del `disenador-jefe` aprobada antes) y la
+  meta de `/productos/`, que crece con las categorías (≤160).
+- El hook de pre-commit corre `npm test` completo, e2e incluido: el commit del refresco
   trae en el mismo commit los literales que el refresco rompe. Totales y
   promedio de `tests/unit/resenas.test.ts` y las estrellas citadas en
   `src/data/textos-productos.json` frente al frontmatter de la ficha. Cifras
@@ -171,14 +194,18 @@ Consulta de referencia, con los tres endpoints:
   ítems de la promoción, paginado con `searchAfter`; `status` por ítem es
   `started|pending|candidate`.
 
-Snippet para tomar el token vigente de la base y listar campañas:
+Snippet para listar campañas; descifra el token en memoria y no lo imprime:
 
 ```sh
-TOKEN=$(docker exec pg-dev psql -U agas -d mi_app_ml -At -c \
+CIPHER=$(docker exec pg-dev psql -U agas -d mi_app_ml -At -c \
   "SELECT access_token FROM ml_account WHERE ml_user_id = 3016787556")
-python3 - "$TOKEN" <<'EOF'
-import sys, requests
-token = sys.argv[1]
+python3 - "$CIPHER" <<'EOF'
+import sys, os, base64, requests
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+body = sys.argv[1].strip()[len("enc:v1:"):]
+raw = base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))
+key = base64.b64decode(os.environ["AGAS_ML_TOKEN_CIPHER_KEY"])
+token = AESGCM(key).decrypt(raw[:12], raw[12:], None).decode()
 r = requests.get(
     "https://api.mercadolibre.com/seller-promotions/users/3016787556",
     params={"app_version": "v2"},
@@ -192,7 +219,7 @@ EOF
 Qué publicar: **todas** las campañas y cupones vigentes o próximos de la
 cuenta con ventana de vigencia clara (`SELLER_CAMPAIGN`,
 `SELLER_COUPON_CAMPAIGN`, `DEAL` puntuales), en cada refresco. Las entradas
-vencidas se quitan de `promociones.json`. Qué NO publicar: promociones que
+vencidas se quitan de `promociones.json`. Qué NO publicar: campañas `PRE_NEGOTIATED`, promociones que
 vencen el mismo día del barrido, cupones de carritos abandonados, y los
 programas automáticos SMART, PRICE_MATCHING, LIGHTNING y PRICE_DISCOUNT.
 

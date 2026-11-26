@@ -9,6 +9,38 @@ del README.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-11-26
+
+### Agregado
+
+- Categoría «Cables y adaptadores» (`/categorias/cables-y-adaptadores/`) con 3
+  fichas (`grep -l '^categoria: cables-y-adaptadores' content/productos/*.md | wc -l` → 3).
+- Fichas `kit-4en1-estuche-poliester-acrilica-grips-switch-2`,
+  `kit-5en1-estuche-rigido-grip-ergonomico-switch-2` y
+  `estuche-rigido-poliester-vidrio-switch-2`: el catálogo queda en 33 fichas
+  (`ls content/productos/*.md | wc -l` → 33) y Nintendo Switch en 19
+  (`grep -l '^categoria: nintendo-switch' content/productos/*.md | wc -l` → 19).
+- Carrusel de redes de 7 láminas, con una lámina por cada una de las 4
+  categorías (`node scripts/generar-marca-redes.mjs`).
+- Promociones vigentes: campañas noviembre–diciembre, Black Friday y Navidad.
+
+### Cambiado
+
+- El barrido descifra el token cifrado (`enc:v1:`) de `mi-app-ml` con
+  `AGAS_ML_TOKEN_CIPHER_KEY` y requiere el paquete `cryptography`.
+- El barrido reintenta hasta 6 veces con espera creciente ante 429.
+- La descripción de la tienda y la bajada del hero nombran la conectividad; la
+  meta de `/productos/` crece con la nueva categoría.
+- Las guías de láminas dejan de recomendar el pack de Switch 1.
+- Reseñas: 67 con promedio 4,66
+  (`node -p "const r=require('./src/data/resenas.json');[r.totalReviews,r.promedioGeneral]"`).
+
+### Quitado
+
+- Ficha `pack-2-laminas-vidrio-nintendo-switch` (publicación pausada en Mercado
+  Libre; su entrada de `SLUG_MAP` se conserva).
+- Cupones de seguidores y campañas vencidas.
+
 ## [1.7.0] - 2026-10-30
 
 ### Agregado
@@ -604,7 +636,8 @@ Primera versión estable del sitio en producción (agassoluciones.cl).
   (e2e desktop y mobile).
 - Deploy en Cloudflare (Workers & Pages) con Wrangler y assets estáticos.
 
-[Unreleased]: https://github.com/GaboHub/agas-soluciones-innovadoras-site/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/GaboHub/agas-soluciones-innovadoras-site/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/GaboHub/agas-soluciones-innovadoras-site/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/GaboHub/agas-soluciones-innovadoras-site/compare/v1.6.2...v1.7.0
 [1.6.2]: https://github.com/GaboHub/agas-soluciones-innovadoras-site/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/GaboHub/agas-soluciones-innovadoras-site/compare/v1.6.0...v1.6.1

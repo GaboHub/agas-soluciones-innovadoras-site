@@ -132,8 +132,10 @@ conocidas, en la skill `.claude/skills/refresco-catalogo/SKILL.md`; contratos
 en `openspec/specs/barrido/spec.md` y `openspec/specs/catalogo/spec.md`.
 
 **`npm run barrido`** ejecuta `scripts/exportar-contexto-ml.py` (Python 3,
-stdlib + `requests`), configurado por un `.env` en la raíz (copiar de
-`.env.example`). Lee el access token vigente y el listado de
+`requests` y `cryptography`), configurado por un `.env` en la raíz (copiar de
+`.env.example`; `AGAS_ML_TOKEN_CIPHER_KEY` es la misma clave que
+`ML_TOKEN_CIPHER_KEY` del `.env` de `mi-app-ml/agas-app-ml-back`, porque
+`mi-app-ml` guarda los tokens cifrados `enc:v1:`). Lee el access token vigente y el listado de
 publicaciones/variantes/familias virtuales desde la base Postgres de la app
 `mi-app-ml` (contenedor Docker `pg-dev`), y descarga de la API de Mercado
 Libre detalle, descripción, promociones por ítem, reseñas e imágenes,
@@ -321,7 +323,7 @@ El flujo es manual:
   `node scripts/generar-marca-ml.mjs` produce `public/logo.png`,
   `public/apple-touch-icon.png`, `src/assets/images/logo.png` y los tres de
   `marca/mercadolibre/`; `node scripts/generar-marca-redes.mjs` produce los
-  siete de `marca/redes/` (`avatar.png` y `carrusel-presentacion-1..6.png`).
+  ocho de `marca/redes/` (`avatar.png` y `carrusel-presentacion-1..7.png`).
   Los del carrusel llevan horneados los conteos de productos por categoría,
   así que un refresco del catálogo que los mueva obliga a regenerarlos **y a
   republicarlos** en la red social.
