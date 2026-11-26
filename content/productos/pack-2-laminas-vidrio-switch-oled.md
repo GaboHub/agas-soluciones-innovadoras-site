@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3572542490-pack-2-lamina-vidrio-templado-para-nintendo-switch-oled-_JM
 condicion: new
 precioReferencial: 10500
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Asegura el doble de protección para tu consola con nuestro Pack de 2 Láminas
   de Vidrio Templado Premium, diseñadas específicamente con corte láser 1:1 para
@@ -83,10 +83,10 @@ faqs:
       solucionaremos de inmediato.
 reviews:
   promedio: 4.9
-  cantidad: 22
+  cantidad: 27
   distribucion:
     '4': 3
-    '5': 19
+    '5': 24
   comentarios:
     - estrellas: 5
       titulo: Excelente
@@ -96,6 +96,18 @@ reviews:
       titulo: Excelente
       texto: Todo en orden.
       fecha: '2026-07-07'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Excelentes productos muy buena calidad.
+      fecha: '2024-10-03'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Alta calidad y resistencia. No falla.
+      fecha: '2026-11-22'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Excelente.
+      fecha: '2026-10-29'
     - estrellas: 5
       titulo: Excelente
       texto: >-

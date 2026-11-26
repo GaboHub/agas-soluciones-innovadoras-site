@@ -4,7 +4,7 @@
   "dominio": "agassoluciones.cl",
   "tagline": "Productos elegidos con criterio para tu día a día",
   "claim": "Compra seguro por Mercado Libre",
-  "descripcion": "Tienda chilena que elige con criterio productos para tu día a día —hoy gaming y audio— y vende por Mercado Libre con reputación verde y despacho a todo Chile.",
+  "descripcion": "Tienda chilena que elige con criterio productos para tu día a día —hoy gaming, audio y conectividad— y vende por Mercado Libre con despacho a todo Chile.",
   "ubicacion": "Santiago, Región Metropolitana",
   "cobertura": "Despacho a todo Chile vía Mercado Envíos",
   "envio": "Despacho el mismo día vía Mercado Envíos",
@@ -38,7 +38,7 @@
   "hero": {
     "titulo": "Soluciones innovadoras para tu día a día",
     "acentuada": "innovadoras",
-    "bajada": "Seleccionamos con criterio productos que resuelven de verdad: hoy, los que cuidan tus consolas y tu música. Compra protegida por Mercado Libre y despacho el mismo día a todo Chile.",
+    "bajada": "Seleccionamos con criterio productos que resuelven de verdad: hoy, los que cuidan tus consolas, tu música y tu conexión. Compra protegida por Mercado Libre y despacho el mismo día a todo Chile.",
     "chip": "Compra 100% protegida por Mercado Libre",
     "leyendaConstelacion": "Gaming · Audio · Compra protegida"
   },
@@ -49,7 +49,6 @@
       "resumen": "Láminas, carcasas, estuches y kits para Nintendo Switch, Switch OLED y Switch 2.",
       "productos": [
         "lamina-vidrio-nintendo-switch",
-        "pack-2-laminas-vidrio-nintendo-switch",
         "kit-estuche-vidrio-nintendo-switch",
         "lamina-vidrio-switch-oled",
         "pack-2-laminas-vidrio-switch-oled",
@@ -59,12 +58,15 @@
         "pack-3-laminas-vidrio-switch-2",
         "set-9en1-nintendo-switch-2",
         "estuche-rigido-vidrio-switch-2",
+        "estuche-rigido-poliester-vidrio-switch-2",
         "kit-5en1-nintendo-switch-2",
+        "kit-5en1-estuche-rigido-grip-ergonomico-switch-2",
         "estuche-goma-rigido-switch-2",
         "kit-estuche-eva-switch-2",
         "carcasa-acrilica-nintendo-switch-2",
         "kit-carcasa-acrilica-lamina-vidrio-switch-2",
-        "kit-estuche-eva-carcasa-acrilica-grips-switch-2"
+        "kit-estuche-eva-carcasa-acrilica-grips-switch-2",
+        "kit-4en1-estuche-poliester-acrilica-grips-switch-2"
       ]
     },
     {
@@ -87,6 +89,12 @@
       "nombre": "Audio",
       "resumen": "Audífonos con cable USB-C, Bluetooth TWS in-ear y open ear clip-on para tu celular.",
       "productos": ["audifonos-usb-c-manos-libres", "audifonos-bluetooth-tws", "audifonos-bluetooth-open-ear"]
+    },
+    {
+      "slug": "cables-y-adaptadores",
+      "nombre": "Cables y adaptadores",
+      "resumen": "Cables USB-C de carga y hubs con salida HDMI 4K para tu celular o notebook.",
+      "productos": ["cable-usb-c-usb-c-100w-1m", "cable-usb-a-usb-c-6a-1m", "hub-usb-c-6en1-hdmi-4k"]
     }
   ]
 }

@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM
 condicion: new
 precioReferencial: 8590
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Renueva y blinda tu mando DualSense con nuestro Kit de Protección y
   Personalización diseñado exclusivamente para PlayStation 5.  Este set completo
@@ -814,9 +814,9 @@ faqs:
       grips); el control no está incluido.
 reviews:
   promedio: 5
-  cantidad: 11
+  cantidad: 14
   distribucion:
-    '5': 11
+    '5': 14
   comentarios:
     - estrellas: 5
       titulo: Excelente
@@ -826,6 +826,10 @@ reviews:
       titulo: Excelente
       texto: Quedan muy bien puestas.
       fecha: '2026-02-13'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Cumple.
+      fecha: '2026-11-11'
     - estrellas: 5
       titulo: Excelente
       texto: >-
@@ -844,6 +848,10 @@ reviews:
         La funda queda perfecta con el control de ps5. Los grips me ayudaron a
         evitar que se despegara el grip original del control.
       fecha: '2026-05-11'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Muy buen producto… bien comodo al manipular el joystick.
+      fecha: '2026-11-17'
     - estrellas: 5
       titulo: Excelente
       texto: Super bueno muy recomendable.
@@ -1099,7 +1107,7 @@ variantes:
       - productos/kit-funda-silicona-grips-control-ps5/gris-oscuro-rojo/04.webp
       - productos/kit-funda-silicona-grips-control-ps5/gris-oscuro-rojo/05.webp
       - productos/kit-funda-silicona-grips-control-ps5/gris-oscuro-rojo/06.webp
-  - nombre: Camo Urbano / ROSADO
+  - nombre: Camo Urbano / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=196156333925
@@ -1133,7 +1141,7 @@ variantes:
         productos/kit-funda-silicona-grips-control-ps5/camo-urbano-morado/05.webp
       - >-
         productos/kit-funda-silicona-grips-control-ps5/camo-urbano-morado/06.webp
-  - nombre: rojo camo / ROSADO
+  - nombre: rojo camo / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=196156437675
@@ -1155,7 +1163,7 @@ variantes:
       - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-morado/04.webp
       - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-morado/05.webp
       - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-morado/06.webp
-  - nombre: Blanco camo / ROSADO
+  - nombre: Blanco camo / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=196156113891
@@ -1189,7 +1197,7 @@ variantes:
         productos/kit-funda-silicona-grips-control-ps5/blanco-camo-morado/05.webp
       - >-
         productos/kit-funda-silicona-grips-control-ps5/blanco-camo-morado/06.webp
-  - nombre: Gris oscuro / ROSADO
+  - nombre: Gris oscuro / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=196156516119
@@ -1284,7 +1292,7 @@ variantes:
       - productos/kit-funda-silicona-grips-control-ps5/morado-camo-rojo/04.webp
       - productos/kit-funda-silicona-grips-control-ps5/morado-camo-rojo/05.webp
       - productos/kit-funda-silicona-grips-control-ps5/morado-camo-rojo/06.webp
-  - nombre: Morado Camo / ROSADO
+  - nombre: Morado Camo / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=189791529612
@@ -1403,7 +1411,7 @@ variantes:
         productos/kit-funda-silicona-grips-control-ps5/camo-urbano-claro-rojo/05.webp
       - >-
         productos/kit-funda-silicona-grips-control-ps5/camo-urbano-claro-rojo/06.webp
-  - nombre: Camo urbano claro / ROSADO
+  - nombre: Camo urbano claro / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=196328705103
@@ -1713,7 +1721,7 @@ variantes:
         productos/kit-funda-silicona-grips-control-ps5/rayos-amarillo-negro-morado/05.webp
       - >-
         productos/kit-funda-silicona-grips-control-ps5/rayos-amarillo-negro-morado/06.webp
-  - nombre: Rayos Amarillo/Negro / ROSADO
+  - nombre: Rayos Amarillo/Negro / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=198006180773
@@ -1819,7 +1827,7 @@ variantes:
       - productos/kit-funda-silicona-grips-control-ps5/azul-morado/04.webp
       - productos/kit-funda-silicona-grips-control-ps5/azul-morado/05.webp
       - productos/kit-funda-silicona-grips-control-ps5/azul-morado/06.webp
-  - nombre: Azul / ROSADO
+  - nombre: Azul / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=198104246061
@@ -1954,7 +1962,7 @@ variantes:
         productos/kit-funda-silicona-grips-control-ps5/camo-azul-y-verde-morado/05.webp
       - >-
         productos/kit-funda-silicona-grips-control-ps5/camo-azul-y-verde-morado/06.webp
-  - nombre: Camo Azul y Verde / ROSADO
+  - nombre: Camo Azul y Verde / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=198104253005
@@ -2088,7 +2096,7 @@ variantes:
       - productos/kit-funda-silicona-grips-control-ps5/camo-verde-rojo/04.webp
       - productos/kit-funda-silicona-grips-control-ps5/camo-verde-rojo/05.webp
       - productos/kit-funda-silicona-grips-control-ps5/camo-verde-rojo/06.webp
-  - nombre: Camo verde / ROSADO
+  - nombre: Camo verde / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=200977822655
@@ -2176,7 +2184,7 @@ variantes:
       - productos/kit-funda-silicona-grips-control-ps5/blanco-rojo/04.webp
       - productos/kit-funda-silicona-grips-control-ps5/blanco-rojo/05.webp
       - productos/kit-funda-silicona-grips-control-ps5/blanco-rojo/06.webp
-  - nombre: Blanco / ROSADO
+  - nombre: Blanco / rosado
     atributo: Color / Nombre del diseño
     link: >-
       https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=201026273733

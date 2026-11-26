@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import base64
 import csv
 import io
 import json
@@ -20,6 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+from cryptography.exceptions import InvalidTag
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -56,6 +59,10 @@ ML_API_BASE = "https://api.mercadolibre.com"
 TARGET_ML_USER_ID = os.environ.get("AGAS_ML_USER_ID", "3016787556")
 if not TARGET_ML_USER_ID.isdigit():
     sys.exit(f"AGAS_ML_USER_ID debe ser un ID numérico, se recibió: {TARGET_ML_USER_ID!r}")
+CIPHER_KEY_VAR = "AGAS_ML_TOKEN_CIPHER_KEY"
+CIPHER_KEY_BYTES = 32
+TOKEN_PREFIX = "enc:v1:"
+TOKEN_NONCE_BYTES = 12
 REQUEST_TIMEOUT = 30
 MAX_RETRIES = 3
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
@@ -63,6 +70,10 @@ UNAVAILABLE_STATUS = {403, 404}
 ITEM_UNAVAILABLE = object()
 RETRY_BASE_DELAY_SECONDS = 0.3
 RETRY_JITTER_SECONDS = 0.3
+RATE_LIMIT_STATUS = 429
+RATE_LIMIT_MAX_RETRIES = 6
+RATE_LIMIT_BASE_DELAY_SECONDS = 2
+RATE_LIMIT_JITTER_SECONDS = 1
 API_POOL_WORKERS = 4
 IMAGE_POOL_WORKERS = 8
 DEFAULT_OUTPUT = str((ROOT / os.environ.get("AGAS_CONTEXT_DIR", "../agas-context")).resolve())
@@ -129,6 +140,36 @@ def ensure_token_is_valid(account: dict[str, str]) -> None:
         )
 
 
+def load_cipher_key() -> bytes:
+    encoded = os.environ.get(CIPHER_KEY_VAR)
+    if not encoded:
+        sys.exit(f"{CIPHER_KEY_VAR} is required to decrypt the access token: 32 bytes in base64")
+    try:
+        key = base64.b64decode(encoded, validate=True)
+    except ValueError:
+        key = b""
+    if len(key) != CIPHER_KEY_BYTES:
+        sys.exit(f"{CIPHER_KEY_VAR} must be valid base64 of {CIPHER_KEY_BYTES} bytes")
+    return key
+
+
+def decrypt_access_token(stored: str) -> str:
+    if not stored.startswith(TOKEN_PREFIX):
+        return stored
+    key = load_cipher_key()
+    body = stored[len(TOKEN_PREFIX):]
+    plain = None
+    try:
+        raw = base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))
+        if base64.urlsafe_b64encode(raw).rstrip(b"=") == body.encode():
+            plain = AESGCM(key).decrypt(raw[:TOKEN_NONCE_BYTES], raw[TOKEN_NONCE_BYTES:], None).decode("utf-8")
+    except (ValueError, InvalidTag):
+        pass
+    if plain is None:
+        sys.exit(f"The access token could not be decrypted with {CIPHER_KEY_VAR}")
+    return plain
+
+
 def load_listings(account_id: str) -> list[dict[str, str]]:
     return run_psql(
         "SELECT id, ml_item_id, title, status, price, has_variations, permalink, thumbnail_url, "
@@ -177,8 +218,13 @@ def load_families(account_id: str) -> tuple[list[dict[str, str]], dict[str, list
     return families, members_by_family
 
 
-def compute_backoff_seconds(attempt: int, retry_after: float | None) -> float:
-    backoff = RETRY_BASE_DELAY_SECONDS * (2 ** (attempt - 1)) + random.uniform(0, RETRY_JITTER_SECONDS)
+def compute_backoff_seconds(attempt: int, retry_after: float | None, rate_limited: bool) -> float:
+    base, jitter = (
+        (RATE_LIMIT_BASE_DELAY_SECONDS, RATE_LIMIT_JITTER_SECONDS)
+        if rate_limited
+        else (RETRY_BASE_DELAY_SECONDS, RETRY_JITTER_SECONDS)
+    )
+    backoff = base * (2 ** (attempt - 1)) + random.uniform(0, jitter)
     if retry_after is not None:
         return max(backoff, retry_after)
     return backoff
@@ -187,21 +233,26 @@ def compute_backoff_seconds(attempt: int, retry_after: float | None) -> float:
 def get_with_retry(
     session: requests.Session, url: str, params: dict[str, str] | None = None
 ) -> requests.Response:
-    response = None
+    last_response = None
     last_exception = None
-    for attempt in range(1, MAX_RETRIES + 1):
+    attempt = 0
+    while True:
+        attempt += 1
         try:
             response = session.get(url, params=params, timeout=REQUEST_TIMEOUT)
+            last_response = response
         except requests.RequestException as exc:
             last_exception = exc
             response = None
         if response is not None and response.status_code not in RETRYABLE_STATUS:
             return response
-        if attempt < MAX_RETRIES:
-            retry_after = to_float(response.headers.get("Retry-After")) if response is not None else None
-            time.sleep(compute_backoff_seconds(attempt, retry_after))
-    if response is not None:
-        return response
+        rate_limited = response is not None and response.status_code == RATE_LIMIT_STATUS
+        if attempt >= (RATE_LIMIT_MAX_RETRIES if rate_limited else MAX_RETRIES):
+            break
+        retry_after = to_float(response.headers.get("Retry-After")) if response is not None else None
+        time.sleep(compute_backoff_seconds(attempt, retry_after, rate_limited))
+    if last_response is not None:
+        return last_response
     raise RuntimeError(f"GET {url} failed after {MAX_RETRIES} attempts: {last_exception}")
 
 
@@ -1259,12 +1310,11 @@ def main() -> None:
 
     account = load_account()
     ensure_token_is_valid(account)
+    access_token = decrypt_access_token(account["access_token"])
 
     output_root = Path(args.output)
     publications_root = output_root / "publicaciones"
     publications_root.mkdir(parents=True, exist_ok=True)
-
-    access_token = account["access_token"]
 
     stats = SweepStats()
     now = datetime.now()

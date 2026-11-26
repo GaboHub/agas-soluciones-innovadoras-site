@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-4421859964-audifonos-bluetooth-inalambricos-open-ear-clip-on-tws-violeta-_JM
 condicion: new
 precioReferencial: 15990
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Los audífonos Bluetooth Open Ear tipo Clip-on (Ear Cuff) ofrecen una
   experiencia de sonido cómoda, ergonómica y segura, permitiendo disfrutar de tu
@@ -85,6 +85,12 @@ faqs:
       No, la estructura tipo Clip-on abraza el borde de la oreja de forma segura
       y liviana, manteniéndose en su posición durante caminatas, jornadas
       laborales y movimiento cotidiano sin provocar cansancio ni dolor.
+reviews:
+  promedio: 5
+  cantidad: 1
+  distribucion:
+    '5': 1
+  comentarios: []
 miembros:
   - titulo: Audifonos Bluetooth Inalambricos Open Ear Clip On Tws Violeta
     link: >-
@@ -113,20 +119,6 @@ miembros:
     atributos:
       color: Amarillo
       diseno: Amarillo
-  - titulo: Audifonos Bluetooth Inalambricos Open Ear Clip On Tws Negro
-    link: >-
-      https://articulo.mercadolibre.cl/MLC-2202409949-audifonos-bluetooth-inalambricos-open-ear-clip-on-tws-negro-_JM
-    precio: 15990
-    imagenes:
-      - productos/audifonos-bluetooth-open-ear/MLC2202409949/01.webp
-      - productos/audifonos-bluetooth-open-ear/MLC2202409949/02.webp
-      - productos/audifonos-bluetooth-open-ear/MLC2202409949/03.webp
-      - productos/audifonos-bluetooth-open-ear/MLC2202409949/04.webp
-      - productos/audifonos-bluetooth-open-ear/MLC2202409949/05.webp
-      - productos/audifonos-bluetooth-open-ear/MLC2202409949/06.webp
-    atributos:
-      color: Negro
-      diseno: Negro
 ---
 
 Los audífonos Bluetooth Open Ear tipo Clip-on (Ear Cuff) ofrecen una experiencia de sonido cómoda, ergonómica y segura, permitiendo disfrutar de tu música y llamadas sin obstruir el canal auditivo ni aislarte de tu entorno. Su diseño de sujeción firme y ligera se adapta al contorno de la oreja sin generar presión, convirtiéndolos en la opción ideal para el uso diario, trabajo o actividad física. Con conectividad inalámbrica moderna, excelente autonomía y estuche portátil, son la alternativa perfecta para quienes buscan confort prolongado y estilo.

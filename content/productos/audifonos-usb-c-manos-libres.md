@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-2035097907-audifonos-usb-tipo-c-manos-libres-blanco-_JM
 condicion: new
 precioReferencial: 4190
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Optimiza tus llamadas y disfruta de tu musica favorita con estos audifonos
   manos libres con conexión USB Tipo C universal.  Diseñados para ofrecer
@@ -61,6 +61,16 @@ faqs:
       Recibirás los audífonos manos libres con conexión USB Tipo C y un pequeño
       estuche diseñado especialmente para guardarlos de forma ordenada,
       protegiéndolos cuando no los estés utilizando.
+reviews:
+  promedio: 5
+  cantidad: 1
+  distribucion:
+    '5': 1
+  comentarios:
+    - estrellas: 5
+      titulo: Excelente
+      texto: Excelente.
+      fecha: '2026-11-09'
 ---
 
 Optimiza tus llamadas y disfruta de tu musica favorita con estos audifonos manos libres con conexión USB Tipo C universal. Diseñados para ofrecer comodidad y un sonido nítido, son la elección perfecta para tus actividades diarias, clases virtuales o reuniones de teletrabajo. Su estructura ligera garantiza un ajuste cómodo, mientras que su estuche compacto te permite mantenerlos protegidos y libres de enredos en todo momento.

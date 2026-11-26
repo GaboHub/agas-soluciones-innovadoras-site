@@ -22,6 +22,16 @@ describe('[catalogo] Categoría por reglas', () => {
     expect(asignarCategoria('Manos libres para Switch')).toBe('audio');
   });
 
+  it('Cable o adaptador', () => {
+    expect(asignarCategoria('Hub Adaptador Tipo C 6 En 1 Hdmi 4k')).toBe('cables-y-adaptadores');
+    expect(asignarCategoria('Cable Usb-c A Usb-c 100w')).toBe('cables-y-adaptadores');
+    expect(asignarCategoria('Adaptador Usb-c A Hdmi')).toBe('cables-y-adaptadores');
+    expect(asignarCategoria('Hub Usb-c 6 En 1')).toBe('cables-y-adaptadores');
+    expect(asignarCategoria('Cable Usb-c Para Control Ps5')).toBe('playstation-5');
+    expect(asignarCategoria('Adaptador Para Nintendo Switch')).toBe('nintendo-switch');
+    expect(asignarCategoria('Cable Para Audífonos')).toBe('audio');
+  });
+
   it('Sin regla', () => {
     expect(asignarCategoria('Lámpara')).toBe('otros');
     expect(leerFicha(raiz, 'lampara').data.categoria).toBe('otros');
@@ -33,11 +43,12 @@ describe('[catalogo] Categoría por reglas', () => {
     expect(asignarCategoria('Estuche Nintendo Switch')).toBe('nintendo-switch');
   });
 
-  it('el orden de las reglas es audio, playstation-5, nintendo-switch', () => {
+  it('el orden de las reglas es audio, playstation-5, nintendo-switch, cables-y-adaptadores', () => {
     expect(REGLAS_CATEGORIA.map((regla: { categoria: string }) => regla.categoria)).toEqual([
       'audio',
       'playstation-5',
       'nintendo-switch',
+      'cables-y-adaptadores',
     ]);
   });
 

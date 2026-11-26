@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3535869068-lamina-protectora-vidrio-templado-para-nintendo-switch-2-_JM
 condicion: new
 precioReferencial: 5990
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Protege la pantalla de tu nueva consola con nuestra lámina de vidrio templado
   Premium, diseñada específicamente con corte láser 1:1 para la Nintendo Switch
@@ -68,13 +68,13 @@ faqs:
       tener algún inconveniente con el transporte, contáctanos directamente por
       la mensajería de la compra y lo solucionaremos de inmediato.
 reviews:
-  promedio: 4.7
-  cantidad: 78
+  promedio: 4.8
+  cantidad: 106
   distribucion:
-    '1': 3
-    '3': 1
-    '4': 7
-    '5': 67
+    '1': 2
+    '3': 2
+    '4': 8
+    '5': 94
   comentarios:
     - estrellas: 5
       titulo: Excelente
@@ -97,6 +97,13 @@ reviews:
       fecha: '2026-08-31'
     - estrellas: 5
       titulo: Excelente
+      texto: >-
+        Excelente producto, fácil de instalar, no interfiere con la calidad
+        visual de la consola ni modifica su aspecto. Lo compré para mi switch 2
+        edición especial zelda y quedó perfecto.
+      fecha: '2026-11-17'
+    - estrellas: 5
+      titulo: Excelente
       texto: Muy facil de poner y perfecta para la ns2.
       fecha: '2026-10-10'
     - estrellas: 5
@@ -109,6 +116,42 @@ reviews:
       fecha: '2026-07-30'
     - estrellas: 5
       titulo: Excelente
+      texto: >-
+        Excelente calidad, fácil de pegar y permite las funciones to pantalla
+        tactial.
+      fecha: '2026-11-26'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Lámina quedo 10/10 switch 2.
+      fecha: '2026-11-21'
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Muy buena protección para la pantalla de switch2, fácil de instalar.'
+      fecha: '2026-11-17'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Buena calidad.
+      fecha: '2026-11-12'
+    - estrellas: 5
+      titulo: Excelente
+      texto: 10/10.
+      fecha: '2026-11-10'
+    - estrellas: 4
+      titulo: Muy bueno
+      texto: Cumple.
+      fecha: '2026-11-08'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Excelente.
+      fecha: '2026-11-05'
+    - estrellas: 5
+      titulo: Excelente
+      texto: >-
+        Viene con la medida justa para la pantalla de la switch 2, quedó
+        perfecta.
+      fecha: '2026-10-31'
+    - estrellas: 5
+      titulo: Excelente
       texto: Muy buen producto.
       fecha: '2026-10-09'
     - estrellas: 5
@@ -119,14 +162,6 @@ reviews:
       titulo: Excelente
       texto: Buena calidad y fácil de instalar.
       fecha: '2026-10-09'
-    - estrellas: 4
-      titulo: Muy bueno
-      texto: >-
-        Tuve que buscar un video en youtube para saber como usarlo ya que no
-        venía con instrucciones, solo los materiales. Al ponerlo aparecieron
-        algunas burbujas pero las pude sacar apretándolas suavemente hacia los
-        bordes. Es acorde al precio.
-      fecha: '2026-09-29'
     - estrellas: 5
       titulo: Excelente
       texto: Me encantó como le quedó a mi nintendo.
@@ -222,10 +257,20 @@ reviews:
       titulo: Excelente
       texto: Cumple con lo que promete.
       fecha: '2025-08-09'
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Muy buen producto, muy facil de instalar.'
+      fecha: '2025-07-30'
     - estrellas: 1
       titulo: Muy malo
       texto: En la publicidad dice que vienen 2 y viene una sola me siento triste.
       fecha: '2026-10-14'
+    - estrellas: 3
+      titulo: Bueno
+      texto: >-
+        El material es excelente, pero las instrucciones y el método de
+        aplicación dejan harto que desear, tuve que hacerlo un poco a la mala.
+      fecha: '2026-11-02'
 ---
 
 Protege la pantalla de tu nueva consola con nuestra lámina de vidrio templado Premium, diseñada específicamente con corte láser 1:1 para la Nintendo Switch 2. Este protector ofrece una barrera de seguridad indispensable contra golpes, caídas accidentales y el desgaste diario, gracias a su fabricación con vidrio de alta tensión y dureza 9H. Su tecnología de claridad verdadera asegura que disfrutes de los gráficos vibrantes de tu consola sin perder nitidez ni sensibilidad táctil, manteniendo la experiencia de juego original pero con total tranquilidad.

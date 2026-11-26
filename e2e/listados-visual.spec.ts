@@ -150,7 +150,7 @@ test.describe('home: primera pantalla y categorías en móvil', () => {
     expect(await page.evaluate(() => (document.querySelector('[data-testid="constelacion-baldosa"]') as HTMLElement).offsetWidth)).toBe(112);
   });
 
-  test('las tres categorías caben en una pantalla de 390×844, con la foto de 104 px a la izquierda', async ({ page }) => {
+  test('las categorías caben en una pantalla de 390×844, con la foto de 104 px a la izquierda', async ({ page }) => {
     await movil(page);
     await page.goto('/');
     const medida = await page.locator('#categorias a[href^="/categorias/"]').evaluateAll((tarjetas) => ({
@@ -178,6 +178,25 @@ test.describe('home: primera pantalla y categorías en móvil', () => {
       expect(medidas).toHaveLength(site.categorias.length);
       expect(medidas.filter((medida) => !(medida.elegido <= 2 * medida.mostrado)), `${ancho}px`).toEqual([]);
     }
+  });
+
+  test('las tarjetas de categoría van de a 2 por fila entre 640 y 1023 px y de a 4 desde 1024 px, sin cortar nombre ni resumen', async ({ page }) => {
+    const tarjetasPorFila = (ancho: number) =>
+      page.setViewportSize({ width: ancho, height: 800 }).then(async () => {
+        await page.goto('/');
+        return page.locator('#categorias a[href^="/categorias/"]').evaluateAll((tarjetas) => {
+          const tops = tarjetas.map((tarjeta) => Math.round(tarjeta.getBoundingClientRect().top));
+          return tops.filter((top) => top === tops[0]).length;
+        });
+      });
+    expect(await tarjetasPorFila(1023)).toBe(2);
+    expect(await tarjetasPorFila(1024)).toBe(site.categorias.length);
+    const recortadas = await page.locator('#categorias a[href^="/categorias/"]').evaluateAll((tarjetas) =>
+      tarjetas.flatMap((tarjeta) =>
+        [...tarjeta.querySelectorAll('p')].filter((texto) => texto.scrollWidth > texto.clientWidth || texto.scrollHeight > texto.clientHeight).map((texto) => texto.textContent),
+      ),
+    );
+    expect(recortadas).toEqual([]);
   });
 
   test('desde 640 px la tarjeta de categoría vuelve a la foto arriba', async ({ page }) => {
@@ -239,7 +258,7 @@ test.describe('home: carril de reseñas', () => {
       expect(medida.scroll).toBe(false);
       expect(medida.holguras.length).toBeGreaterThan(1);
       expect(medida.holguras[0].cantidad, `${ancho}px`).toBe(porFila);
-      expect(medida.holguras.at(-1)!.cantidad).toBeLessThan(medida.holguras[0].cantidad);
+      expect(medida.holguras.at(-1)!.cantidad).toBe(resenas.destacadas.length % porFila || porFila);
       for (const holgura of medida.holguras) expect(Math.abs(holgura.izquierda - holgura.derecha)).toBeLessThanOrEqual(2);
       expect(medida.holguras.reduce((total, holgura) => total + holgura.cantidad, 0)).toBe(resenas.destacadas.length);
     });

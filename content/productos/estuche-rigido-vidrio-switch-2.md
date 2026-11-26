@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3384790604-estuche-rigido-para-nintendo-switch-2-lamina-mica-vidrio-negro-_JM
 condicion: new
 precioReferencial: 19980
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Este estuche rígido para Nintendo Switch 2 ofrece una protección superior y un
   transporte seguro para tu consola en viajes, uso diario o guardado en casa. 
@@ -69,11 +69,16 @@ faqs:
       pantalla y evitar rayaduras, a diferencia de cremalleras metálicas.
 reviews:
   promedio: 4.8
-  cantidad: 11
+  cantidad: 13
   distribucion:
     '3': 1
-    '5': 10
+    '4': 1
+    '5': 11
   comentarios:
+    - estrellas: 4
+      titulo: Muy bueno
+      texto: Excelente calidad.
+      fecha: '2026-11-06'
     - estrellas: 5
       titulo: Excelente
       texto: Buen producto.

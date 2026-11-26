@@ -18,7 +18,7 @@ const RASTERS: Record<string, [number, number]> = {
   'src/assets/images/logo.png': [512, 512],
   'marca/redes/avatar.png': [1080, 1080],
   ...Object.fromEntries(
-    [1, 2, 3, 4, 5, 6].map((numero) => [`marca/redes/carrusel-presentacion-${numero}.png`, [1080, 1350] as [number, number]]),
+    [1, 2, 3, 4, 5, 6, 7].map((numero) => [`marca/redes/carrusel-presentacion-${numero}.png`, [1080, 1350] as [number, number]]),
   ),
 };
 
@@ -32,7 +32,7 @@ const medir = async (ruta: string) => {
 
 describe('[marca] Rasters de marca generados', () => {
   it('Dimensiones comprometidas', async () => {
-    expect(Object.keys(RASTERS)).toHaveLength(13);
+    expect(Object.keys(RASTERS)).toHaveLength(14);
     for (const [ruta, esperadas] of Object.entries(RASTERS)) {
       const { dimensiones, formato, bytes } = await medir(ruta);
       expect(formato, ruta).toBe('png');

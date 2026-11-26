@@ -1,11 +1,11 @@
 {
   "mercadolibre": {
     "nivel": "5_green",
-    "transacciones": 560,
+    "transacciones": 807,
     "url": "https://www.mercadolibre.cl/pagina/agas_soluciones_innovadoras"
   },
-  "promedioGeneral": 4.59,
-  "totalReviews": 53,
+  "promedioGeneral": 4.66,
+  "totalReviews": 67,
   "destacadas": [
     {
       "productoSlug": "kit-funda-acrilica-grips-control-ps5",
@@ -60,8 +60,16 @@
       "productoTitulo": "Set Switch 2 Estuche Mica Fundas Grips Carcasa (9 en 1)",
       "estrellas": 5,
       "titulo": "Excelente",
-      "texto": "Excelente, todo completo 😁.",
-      "fecha": "2026-08-24"
+      "texto": "Muy buen producto y completo.",
+      "fecha": "2026-11-16"
+    },
+    {
+      "productoSlug": "audifonos-usb-c-manos-libres",
+      "productoTitulo": "Audífonos Manos Libres Tipo C para Celular",
+      "estrellas": 5,
+      "titulo": "Excelente",
+      "texto": "Excelente.",
+      "fecha": "2026-11-09"
     }
   ]
 }

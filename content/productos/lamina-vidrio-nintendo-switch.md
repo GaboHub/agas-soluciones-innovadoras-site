@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3560689528-lamina-protectora-vidrio-templado-nintendo-switch-1-_JM
 condicion: new
 precioReferencial: 4490
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Protege la pantalla de tu consola con nuestra lámina de vidrio templado
   Premium, diseñada específicamente con corte láser 1:1 para la Nintendo Switch
@@ -68,11 +68,19 @@ faqs:
       la mensajería de la compra y lo solucionaremos de inmediato.
 reviews:
   promedio: 4.9
-  cantidad: 12
+  cantidad: 19
   distribucion:
     '4': 1
-    '5': 11
+    '5': 18
   comentarios:
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Es bueno, de buena calidad.'
+      fecha: '2026-07-29'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Buen producto. Se ve de calidad. Inspira confianza. Lo recomiendo.
+      fecha: '2026-11-07'
     - estrellas: 5
       titulo: Excelente
       texto: Viene en una capital muy bonita se ve profesional.
@@ -81,6 +89,10 @@ reviews:
       titulo: Muy bueno
       texto: Exelente cumple todo.
       fecha: '2026-02-03'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Muy bueno.
+      fecha: '2026-11-09'
     - estrellas: 5
       titulo: Excelente
       texto: Muy conforme.
@@ -97,6 +109,10 @@ reviews:
       titulo: Excelente
       texto: Buena calidad.
       fecha: '2026-01-07'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Cumple.
+      fecha: '2025-02-11'
     - estrellas: 5
       titulo: Excelente
       texto: La instale y quedó perfecta.

@@ -3,10 +3,6 @@
     "descripcion": "Vidrio templado con corte láser exacto para la pantalla de 6.2 pulgadas de la Nintendo Switch modelo 2017. Su dureza 9H frena rayones de llaves o monedas, la capa oleofóbica repele huellas y grasa, y la tecnología anti-explosión mantiene el vidrio unido ante un golpe fuerte. Incluye kit de limpieza y stickers guía para instalarlo sin burbujas. No sirve para Switch OLED ni Switch 2.",
     "metaDescription": "Lámina de vidrio templado 9H para Nintendo Switch 1 (pantalla 6.2\"). Instalación sin burbujas y despacho el mismo día por Mercado Libre."
   },
-  "pack-2-laminas-vidrio-nintendo-switch": {
-    "descripcion": "Dos láminas de vidrio templado hechas a la medida de la pantalla de 6.2 pulgadas de la Nintendo Switch 1, cada una en su caja con kit de instalación propio. Usa la primera hoy y guarda la segunda como repuesto sellado, libre de polvo y humedad. Dureza 9H, capa antihuellas y adhesión automática sin burbujas. No compatibles con Switch OLED ni Switch 2.",
-    "metaDescription": "Pack de 2 láminas de vidrio templado para Nintendo Switch 1: repuesto sellado, dureza 9H y despacho el mismo día vía Mercado Envíos."
-  },
   "kit-estuche-vidrio-nintendo-switch": {
     "descripcion": "Estuche rígido de EVA con estética retro inspirada en personajes clásicos de videojuegos, hecho con las medidas exactas de la Nintendo Switch 1. Trae solapa frontal con velcro, cremalleras a color y espacio para la consola y sus juegos. La compra suma una lámina de vidrio templado con su kit de instalación, para dejar también la pantalla protegida.",
     "metaDescription": "Estuche rígido temático para Nintendo Switch 1 + lámina de vidrio templado con kit de instalación. Despacho el mismo día por Mercado Libre."
@@ -43,9 +39,17 @@
     "descripcion": "Estuche de EVA de alta resistencia con interior suave que amortigua caídas y golpes, con espacio ordenado para la Nintendo Switch 2, sus juegos y accesorios; recibe la consola incluso con cubiertas de agarre puestas. La compra incluye además una lámina de vidrio templado, así proteges pantalla y consola de una sola vez.",
     "metaDescription": "Estuche rígido para Nintendo Switch 2 + lámina de vidrio, 4.8★ en Mercado Libre. Protección completa con despacho el mismo día."
   },
+  "estuche-rigido-poliester-vidrio-switch-2": {
+    "descripcion": "Estuche rígido para la Nintendo Switch 2 con exterior de poliéster trenzado de alta resistencia e interior suave de gamuza, que protege la consola de golpes, caídas y rayones en viajes y en casa. Incluye una lámina de vidrio templado 9H de alta claridad que conserva la sensibilidad táctil de la pantalla.",
+    "metaDescription": "Estuche rígido de poliéster trenzado para Nintendo Switch 2, con interior de gamuza y lámina de vidrio templado 9H. Despacho el mismo día por Mercado Libre."
+  },
   "kit-5en1-nintendo-switch-2": {
     "descripcion": "Kit de protección y ergonomía para la Switch 2: vidrio templado de dureza 9H con kit de aplicación sin burbujas, fundas para los controles y un Grip Case de TPU que mejora el agarre y, su gran ventaja, permite insertar la consola en el dock de carga sin sacarle la funda. Cinco piezas hechas para las dimensiones exactas de la consola.",
     "metaDescription": "Kit 5 en 1 para Nintendo Switch 2: grip case compatible con dock, vidrio 9H y fundas. Compra con despacho el mismo día."
+  },
+  "kit-5en1-estuche-rigido-grip-ergonomico-switch-2": {
+    "descripcion": "Kit 5 en 1 para la Nintendo Switch 2: estuche rígido de poliéster trenzado con cierre de detalles azul y rojo, grip ergonómico para jugar en modo portátil, dos fundas de silicona para los Joy-Con, lámina de vidrio templado con kit de instalación y grips de silicona para las palancas. El grip viene en negro o en negro con detalles azul y rojo. El grip y las fundas son para modos de juego distintos: no se usan juntos y el grip no va dentro del estuche.",
+    "metaDescription": "Kit 5 en 1 Switch 2: estuche rígido, grip ergonómico en 2 colores, fundas para Joy-Con, vidrio templado y grips. Despacho el mismo día por Mercado Libre."
   },
   "estuche-goma-rigido-switch-2": {
     "descripcion": "Carcasa dura de EVA con interior acolchado para llevar la Nintendo Switch 2 segura en la mochila, de viaje o guardada en casa. Absorbe golpes, evita rayones y su espacio interno ordenado recibe la consola con los Joy-Con puestos, incluso si usan cubiertas de agarre. Diseñado exclusivamente para Switch 2; no sirve para Switch 1, OLED ni Lite.",
@@ -66,6 +70,10 @@
   "kit-estuche-eva-carcasa-acrilica-grips-switch-2": {
     "descripcion": "Kit 4 en 1 para la Nintendo Switch 2: estuche de goma EVA negro para transporte, carcasa acrílica en transparente o negro, lámina de vidrio templado 9H y cuatro grips de silicona antideslizantes que mejoran el agarre y cuidan los sticks. Eliges la carcasa y uno de nueve colores de grips. Hecho a la medida de Switch 2; no sirve para Switch 1, OLED ni Lite.",
     "metaDescription": "Kit 4 en 1 Switch 2: estuche EVA, carcasa acrílica, vidrio templado 9H y 4 grips en 9 colores. Despacho el mismo día por Mercado Libre."
+  },
+  "kit-4en1-estuche-poliester-acrilica-grips-switch-2": {
+    "descripcion": "Kit 4 en 1 para la Nintendo Switch 2: estuche rígido con cubierta de poliéster trenzado negro, carcasa acrílica transparente o negro mate con diseño dividido que deja retirar los Joy-Con, lámina de vidrio templado 9H y cuatro grips de silicona para las palancas, que también calzan en el control Pro. Eliges la carcasa y uno de nueve colores de grips. Hecho a la medida de Switch 2; no sirve para Switch 1, OLED ni Lite.",
+    "metaDescription": "Kit 4 en 1 Switch 2: estuche rígido de poliéster, carcasa acrílica, vidrio templado 9H y 4 grips en 9 colores. Despacho el mismo día por Mercado Libre."
   },
   "fundas-silicona-grips-control-ps5": {
     "descripcion": "Dale otra cara a tu DualSense: kit con dos fundas de silicona del mismo diseño y cuatro grips de color para los joysticks, moldeados al 100% para el control original de PS5. La silicona antideslizante protege de rayones, polvo y sudor, y los grips mejoran el agarre en cada movimiento. Elige entre decenas de combinaciones de diseño y color, cada una con su propia publicación en Mercado Libre.",
@@ -110,5 +118,17 @@
   "audifonos-bluetooth-open-ear": {
     "descripcion": "Audífonos Bluetooth 5.4 open ear tipo clip-on que se sujetan al borde de la oreja sin entrar en el canal auditivo: escuchas tu música y sigues atento a tu entorno. Entre 3 y 4 horas de reproducción por carga y hasta 9 horas con el estuche de carga USB-C, micrófono para llamadas y WhatsApp, y compatibilidad con Android, iOS y Windows. Disponibles en negro, violeta y amarillo.",
     "metaDescription": "Audífonos Bluetooth open ear clip-on con estuche de carga USB-C y micrófono. En negro, violeta y amarillo, con despacho el mismo día por Mercado Libre."
+  },
+  "cable-usb-c-usb-c-100w-1m": {
+    "descripcion": "Cable USB-C a USB-C de 1 metro con carga rápida Power Delivery de hasta 100W (20V/5A) y datos USB 2.0 a 480 Mbps. Su recubrimiento de TPE es suave y flexible, y los conectores tienen cuello reforzado contra quiebres. Carga celulares, tablets, notebooks y consolas portátiles como Nintendo Switch o Steam Deck. No transmite video.",
+    "metaDescription": "Cable USB-C a USB-C de 1 m con carga rápida Power Delivery de 100W para notebook, celular y consola portátil. Despacho el mismo día por Mercado Libre."
+  },
+  "cable-usb-a-usb-c-6a-1m": {
+    "descripcion": "Cable USB-A a USB-C de 1 metro, modelo Bulud S38, para carga rápida de hasta 6A y transferencia de datos. Tiene cabezales reforzados contra dobleces y tirones y un recubrimiento flexible antideslizante que evita enredos. Sirve para celulares, tablets, consolas portátiles, controles y audífonos con puerto USB-C, incluido el iPhone 15 en adelante.",
+    "metaDescription": "Cable USB-A a USB-C de 1 m con carga rápida de hasta 6A, datos y cabezales reforzados. Despacho el mismo día a todo Chile por Mercado Libre."
+  },
+  "hub-usb-c-6en1-hdmi-4k": {
+    "descripcion": "Hub adaptador USB-C 6 en 1 que convierte un puerto tipo C en salida HDMI 4K a 30 Hz, dos USB-A, un USB-C Power Delivery de hasta 87W para cargar mientras trabajas y lectores de tarjetas SD y microSD. Carcasa de aluminio gris espacial, compacto y sin drivers. Para el video, el puerto USB-C de tu equipo debe tener salida de video (DisplayPort Alt Mode o Thunderbolt).",
+    "metaDescription": "Hub USB-C 6 en 1 con HDMI 4K, 2 USB-A, carga PD de 87W y lector SD/microSD para notebook y tablet. Despacho el mismo día por Mercado Libre."
   }
 }

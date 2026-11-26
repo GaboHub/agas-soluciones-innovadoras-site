@@ -24,6 +24,13 @@ describe('site.json', () => {
     expect(site.contacto.ventasVolumen.length).toBeGreaterThan(0);
   });
 
+  it('tiene la descripción de la home con gaming, audio y conectividad, de 160 caracteres o menos', () => {
+    expect(site.descripcion).toBe(
+      'Tienda chilena que elige con criterio productos para tu día a día —hoy gaming, audio y conectividad— y vende por Mercado Libre con despacho a todo Chile.',
+    );
+    expect(site.descripcion.length).toBeLessThanOrEqual(160);
+  });
+
   it('tiene los sellos de confianza esperados', () => {
     expect(site.sellosConfianza).toEqual([
       'Reputación verde',

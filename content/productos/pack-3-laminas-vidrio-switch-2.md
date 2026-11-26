@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-1880083137-pack-x3-unidades-lamina-mica-vidrio-para-nintendo-switch-2-_JM
 condicion: new
 precioReferencial: 16990
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Protege la pantalla de tu nueva consola con nuestro pack de 3 láminas
   protectoras de vidrio templado premium, diseñadas exclusivamente para la

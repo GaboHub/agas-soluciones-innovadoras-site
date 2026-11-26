@@ -1,37 +1,27 @@
 {
   "aclaracion": "Los descuentos y cupones se aplican comprando directamente en nuestras publicaciones de Mercado Libre.",
-  "cupones": [
-    {
-      "id": "nuevos-seguidores",
-      "nombre": "Cupón nuevo seguidor",
-      "porcentaje": 5,
-      "condicion": "Sigue nuestra tienda en Mercado Libre por primera vez y recibe un 5% de descuento para tu primera compra.",
-      "desde": "2026-10-28",
-      "hasta": "2026-11-26"
-    },
-    {
-      "id": "seguidores",
-      "nombre": "Cupón seguidores",
-      "porcentaje": 5,
-      "condicion": "Si ya sigues nuestra tienda en Mercado Libre, tienes un 5% de descuento disponible para usar en tu próxima compra.",
-      "desde": "2026-10-28",
-      "hasta": "2026-11-26"
-    }
-  ],
+  "cupones": [],
   "campanas": [
     {
-      "id": "oferta-octubre-noviembre",
-      "nombre": "Oferta vigente octubre–noviembre",
-      "descripcion": "Descuentos activos en todo nuestro catálogo de Mercado Libre durante el período.",
-      "desde": "2026-10-14",
-      "hasta": "2026-11-13"
+      "id": "oferta-noviembre-diciembre",
+      "nombre": "Oferta vigente noviembre–diciembre",
+      "descripcion": "Descuentos activos en nuestro catálogo de Mercado Libre durante el período.",
+      "desde": "2026-11-14",
+      "hasta": "2026-12-13"
     },
     {
-      "id": "ofertas-11-del-11-2026",
-      "nombre": "Ofertas 11 del 11",
-      "descripcion": "Descuentos del evento 11 del 11 por tiempo limitado en nuestro catálogo de Mercado Libre.",
-      "desde": "2026-10-29",
-      "hasta": "2026-11-11"
+      "id": "black-friday-2026",
+      "nombre": "Black Friday",
+      "descripcion": "Descuentos de Black Friday por tiempo limitado en nuestro catálogo de Mercado Libre.",
+      "desde": "2026-11-26",
+      "hasta": "2026-12-03"
+    },
+    {
+      "id": "navidad-2026",
+      "nombre": "Navidad",
+      "descripcion": "Descuentos de Navidad en nuestro catálogo de Mercado Libre.",
+      "desde": "2026-12-04",
+      "hasta": "2026-12-25"
     }
   ],
   "faqs": [

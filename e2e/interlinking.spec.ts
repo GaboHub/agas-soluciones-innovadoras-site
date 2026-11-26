@@ -2,13 +2,21 @@ import { test, expect } from '@playwright/test';
 import site from '../src/data/site.json' with { type: 'json' };
 
 test.describe('interlinking', () => {
-  test('la home tiene exactamente 3 tarjetas de categoría', async ({ page }) => {
+  test('la home tiene exactamente 4 tarjetas de categoría', async ({ page }) => {
     await page.goto('/');
     const tarjetas = page.locator('#categorias a[href^="/categorias/"]');
-    await expect(tarjetas).toHaveCount(3);
+    await expect(tarjetas).toHaveCount(4);
     await expect(tarjetas.nth(0)).toHaveAttribute('href', '/categorias/nintendo-switch/');
     await expect(tarjetas.nth(1)).toHaveAttribute('href', '/categorias/playstation-5/');
     await expect(tarjetas.nth(2)).toHaveAttribute('href', '/categorias/audio/');
+    await expect(tarjetas.nth(3)).toHaveAttribute('href', '/categorias/cables-y-adaptadores/');
+  });
+
+  test('el subtítulo de las categorías nombra consolas, celular y notebook', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#categorias > div > p').first()).toHaveText(
+      'Accesorios para tus consolas, tu celular y tu notebook, listos para despacho a todo Chile.',
+    );
   });
 
   test('home → categoría → producto', async ({ page }) => {

@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3464125204-pack-4-grips-goma-joystick-mando-compatible-con-ps5-ps4-xbox-_JM
 condicion: new
 precioReferencial: 4590
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Mejora tu precisión y comodidad al jugar con este Set de 4 Grips Universales,
   diseñados específicamente para adaptarse a los mandos de PS5, PS4 y Xbox. 
@@ -16,6 +16,12 @@ resumen: >-
   roturas, a la vez que cuidan la yema de tus dedos durante largas sesiones de
   juego.
 imagenes:
+  - productos/pack-4-grips-joystick/gris/01.webp
+  - productos/pack-4-grips-joystick/gris/02.webp
+  - productos/pack-4-grips-joystick/gris/03.webp
+  - productos/pack-4-grips-joystick/gris/04.webp
+  - productos/pack-4-grips-joystick/gris/05.webp
+  - productos/pack-4-grips-joystick/gris/06.webp
   - productos/pack-4-grips-joystick/negro/01.webp
   - productos/pack-4-grips-joystick/negro/02.webp
   - productos/pack-4-grips-joystick/negro/03.webp
@@ -28,12 +34,6 @@ imagenes:
   - productos/pack-4-grips-joystick/azul/04.webp
   - productos/pack-4-grips-joystick/azul/05.webp
   - productos/pack-4-grips-joystick/azul/06.webp
-  - productos/pack-4-grips-joystick/gris/01.webp
-  - productos/pack-4-grips-joystick/gris/02.webp
-  - productos/pack-4-grips-joystick/gris/03.webp
-  - productos/pack-4-grips-joystick/gris/04.webp
-  - productos/pack-4-grips-joystick/gris/05.webp
-  - productos/pack-4-grips-joystick/gris/06.webp
   - productos/pack-4-grips-joystick/rojo/01.webp
   - productos/pack-4-grips-joystick/rojo/02.webp
   - productos/pack-4-grips-joystick/rojo/03.webp
@@ -108,14 +108,22 @@ faqs:
       o rota, devolviéndoles la comodidad y el agarre sin necesidad de desarmar
       el control.
 reviews:
-  promedio: 4.1
-  cantidad: 15
+  promedio: 4.3
+  cantidad: 19
   distribucion:
     '1': 2
     '3': 2
     '4': 1
-    '5': 10
+    '5': 14
   comentarios:
+    - estrellas: 5
+      titulo: Excelente
+      texto: Cumple.
+      fecha: '2026-11-11'
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Excelente producto, recomendado 100%.'
+      fecha: '2026-11-12'
     - estrellas: 5
       titulo: Excelente
       texto: Lo que había solicitado.
@@ -137,6 +145,17 @@ reviews:
       texto: Recomendado.
       fecha: '2026-10-02'
 variantes:
+  - nombre: Gris
+    atributo: Color
+    link: >-
+      https://articulo.mercadolibre.cl/MLC-3464125204-pack-4-grips-goma-joystick-mando-compatible-con-ps5-ps4-xbox-_JM?variation=188525851510
+    imagenes:
+      - productos/pack-4-grips-joystick/gris/01.webp
+      - productos/pack-4-grips-joystick/gris/02.webp
+      - productos/pack-4-grips-joystick/gris/03.webp
+      - productos/pack-4-grips-joystick/gris/04.webp
+      - productos/pack-4-grips-joystick/gris/05.webp
+      - productos/pack-4-grips-joystick/gris/06.webp
   - nombre: Negro
     atributo: Color
     link: >-
@@ -159,17 +178,6 @@ variantes:
       - productos/pack-4-grips-joystick/azul/04.webp
       - productos/pack-4-grips-joystick/azul/05.webp
       - productos/pack-4-grips-joystick/azul/06.webp
-  - nombre: Gris
-    atributo: Color
-    link: >-
-      https://articulo.mercadolibre.cl/MLC-3464125204-pack-4-grips-goma-joystick-mando-compatible-con-ps5-ps4-xbox-_JM?variation=188525851510
-    imagenes:
-      - productos/pack-4-grips-joystick/gris/01.webp
-      - productos/pack-4-grips-joystick/gris/02.webp
-      - productos/pack-4-grips-joystick/gris/03.webp
-      - productos/pack-4-grips-joystick/gris/04.webp
-      - productos/pack-4-grips-joystick/gris/05.webp
-      - productos/pack-4-grips-joystick/gris/06.webp
   - nombre: Rojo
     atributo: Color
     link: >-

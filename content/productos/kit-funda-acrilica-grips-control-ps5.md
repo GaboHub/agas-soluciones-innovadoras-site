@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-1858910757-kit-funda-carcasa-acrilica-control-ps5-4-grips-silicona-transparente-estuche-protector-ps5-_JM
 condicion: new
 precioReferencial: 8990
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Protege tu inversión y mejora tu experiencia de juego con este kit de
   protección integral diseñado exclusivamente para tu control de PlayStation 5. 
@@ -64,9 +64,10 @@ faqs:
       No, este producto no es compatible con PS4 ni PS3. Las dimensiones son
       exclusivas para la ergonomía del control de PlayStation 5.
 reviews:
-  promedio: 5
-  cantidad: 2
+  promedio: 4.7
+  cantidad: 3
   distribucion:
+    '4': 1
     '5': 2
   comentarios:
     - estrellas: 5
@@ -76,6 +77,10 @@ reviews:
         la carcasa protectora y se siente de muy buena calidad me gusto la
         comodidad que le da al mando y por el precio me parece espectacular.
       fecha: '2026-09-03'
+    - estrellas: 4
+      titulo: Muy bueno
+      texto: 'Muy buen producto, me encantó.'
+      fecha: '2026-11-10'
     - estrellas: 5
       titulo: Excelente
       texto: 'El producto cumple con su descripción, buen material y cómodo.'

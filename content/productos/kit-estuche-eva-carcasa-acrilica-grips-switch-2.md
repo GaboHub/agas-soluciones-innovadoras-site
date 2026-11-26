@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-2374624987-kit-estuche-eva-carcasa-acrilica-lamina-grips-para-switch-2-acrilico-transparente-y-grips-morados-_JM
 condicion: new
 precioReferencial: 31290
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Protege y equipa tu nueva consola Nintendo Switch 2 desde el primer día con
   nuestro kit de protección integral 4 en 1.  Este pack incluye un resistente

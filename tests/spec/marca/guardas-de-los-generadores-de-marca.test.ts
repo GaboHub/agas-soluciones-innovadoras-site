@@ -127,7 +127,7 @@ describe('[marca] Guardas de los generadores de marca', () => {
       ],
       [SCRIPT_REDES]: [
         'marca/redes/avatar.png',
-        ...[1, 2, 3, 4, 5, 6].map((numero) => `marca/redes/carrusel-presentacion-${numero}.png`),
+        ...[1, 2, 3, 4, 5, 6, 7].map((numero) => `marca/redes/carrusel-presentacion-${numero}.png`),
       ],
     };
     for (const [script, rutas] of Object.entries(esperados)) {
@@ -139,11 +139,11 @@ describe('[marca] Guardas de los generadores de marca', () => {
     }
   }, 120000);
 
-  it('el generador de redes termina con código 1 y sin rasters ante cuatro categorías', () => {
+  it('el generador de redes termina con código 1 y sin rasters ante cinco categorías', () => {
     terminaConCodigo1SinRasters(
       SCRIPT_REDES,
       { site: sitioCon({ categorias: [...site.categorias, site.categorias[0]] }) },
-      /3 categorías/,
+      /4 categorías/,
     );
   }, 120000);
 
@@ -175,10 +175,10 @@ describe('[marca] Guardas de los generadores de marca', () => {
     );
   }, 120000);
 
-  it('categorías distintas de 3', async () => {
+  it('categorías distintas de 4', async () => {
     const fuenteBold = await detectarFamiliaBold();
-    await expect(svgCarrusel({ ...site, categorias: site.categorias.slice(0, 2) }, fuenteBold)).rejects.toThrow(/3 categorías/);
-    await expect(svgCarrusel({ ...site, categorias: [...site.categorias, site.categorias[0]] }, fuenteBold)).rejects.toThrow(/3 categorías/);
+    await expect(svgCarrusel({ ...site, categorias: site.categorias.slice(0, 3) }, fuenteBold)).rejects.toThrow(/4 categorías/);
+    await expect(svgCarrusel({ ...site, categorias: [...site.categorias, site.categorias[0]] }, fuenteBold)).rejects.toThrow(/4 categorías/);
     expect(await svgCarrusel(site, fuenteBold)).toContain('<svg');
   });
 

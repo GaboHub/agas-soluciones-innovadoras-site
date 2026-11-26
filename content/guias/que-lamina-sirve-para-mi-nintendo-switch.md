@@ -3,9 +3,9 @@ titulo: "¿Qué lámina de vidrio sirve para mi Nintendo Switch?"
 slug: que-lamina-sirve-para-mi-nintendo-switch
 descripcion: "Guía rápida para saber qué lámina de vidrio templado corresponde a tu modelo de Nintendo Switch — Switch 1, OLED o Switch 2 — y no equivocarte al comprar."
 publicado: '2026-07-21'
-actualizado: '2026-08-03'
+actualizado: '2026-11-26'
 metaTitulo: "Qué lámina sirve para tu Nintendo Switch"
-productosRelacionados: [lamina-vidrio-nintendo-switch, pack-2-laminas-vidrio-nintendo-switch, lamina-vidrio-switch-oled, pack-2-laminas-vidrio-switch-oled, lamina-vidrio-nintendo-switch-2, pack-2-laminas-vidrio-switch-2, pack-3-laminas-vidrio-switch-2]
+productosRelacionados: [lamina-vidrio-nintendo-switch, lamina-vidrio-switch-oled, pack-2-laminas-vidrio-switch-oled, lamina-vidrio-nintendo-switch-2, pack-2-laminas-vidrio-switch-2, pack-3-laminas-vidrio-switch-2]
 ---
 
 Comprar una lámina de vidrio para la Switch tiene una sola regla de oro: **cada modelo de consola usa un tamaño de pantalla distinto, y las láminas no son intercambiables**. Una lámina de OLED no calza en una Switch 2, y una de Switch 1 queda chica en una OLED. Esta guía te ayuda a identificar tu modelo en segundos y elegir la lámina correcta.
@@ -36,6 +36,6 @@ Todas nuestras láminas comparten las mismas características, cambiando solo el
 
 ## ¿Lámina individual o pack?
 
-Si quieres tener siempre un repuesto a mano, los packs traen cada lámina en su caja individual con su propio kit de instalación, así el repuesto se mantiene sellado y libre de polvo hasta que lo necesites. Para la Switch 1 y la OLED tenemos lámina individual y pack de 2; para la Switch 2, lámina individual, pack de 2 y pack de 3.
+Si quieres tener siempre un repuesto a mano, los packs traen cada lámina en su caja individual con su propio kit de instalación, así el repuesto se mantiene sellado y libre de polvo hasta que lo necesites. Para la Switch 1 tenemos lámina individual; para la OLED, lámina individual y pack de 2; para la Switch 2, lámina individual, pack de 2 y pack de 3.
 
 Cuando tengas la lámina en tus manos, revisa nuestra [guía de instalación sin burbujas](/guias/como-instalar-lamina-vidrio-sin-burbujas/) — con el kit incluido toma menos de cinco minutos. Y recuerda: todos nuestros productos se compran por Mercado Libre con despacho el mismo día.

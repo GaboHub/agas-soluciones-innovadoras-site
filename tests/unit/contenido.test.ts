@@ -57,8 +57,8 @@ describe('consistencia site.json vs colección de productos', () => {
   );
   const slugsDeContenido = productos.map(({ data }) => data.slug as string);
 
-  it('hay exactamente 3 categorías sin claves de servicios', () => {
-    expect(site.categorias.length).toBe(3);
+  it('hay exactamente 4 categorías sin claves de servicios', () => {
+    expect(site.categorias.length).toBe(4);
     for (const categoria of site.categorias) {
       expect(categoria.servicios).toBeUndefined();
       expect(Array.isArray(categoria.productos)).toBe(true);
@@ -66,17 +66,43 @@ describe('consistencia site.json vs colección de productos', () => {
     }
   });
 
-  it('hay exactamente 28 productos, sin duplicados', () => {
-    expect(slugsDeContenido.length).toBe(28);
-    expect(new Set(slugsDeContenido).size).toBe(28);
-    expect(slugsDeclarados.length).toBe(28);
-    expect(new Set(slugsDeclarados).size).toBe(28);
+  it('hay exactamente 33 productos, sin duplicados', () => {
+    expect(slugsDeContenido.length).toBe(33);
+    expect(new Set(slugsDeContenido).size).toBe(33);
+    expect(slugsDeclarados.length).toBe(33);
+    expect(new Set(slugsDeclarados).size).toBe(33);
   });
 
   it('la categoría playstation-5 tiene exactamente 8 productos', () => {
     const playstation = site.categorias.find((categoria: { slug: string }) => categoria.slug === 'playstation-5');
     expect(playstation.productos.length).toBe(8);
     expect(playstation.productos).toContain('kit-funda-silicona-pixel-grips-control-ps5');
+  });
+
+  it('la categoría nintendo-switch tiene exactamente 19 productos y ya no incluye el pack de 2 láminas Switch 1', () => {
+    const nintendo = site.categorias.find((categoria: { slug: string }) => categoria.slug === 'nintendo-switch');
+    expect(nintendo.productos.length).toBe(19);
+    expect(nintendo.productos).not.toContain('pack-2-laminas-vidrio-nintendo-switch');
+    expect(slugsDeContenido).not.toContain('pack-2-laminas-vidrio-nintendo-switch');
+  });
+
+  it('las fichas nuevas de Switch 2 van justo después de su ficha hermana', () => {
+    const nintendo: string[] = site.categorias.find((categoria: { slug: string }) => categoria.slug === 'nintendo-switch').productos;
+    const despuesDe = (hermana: string, nueva: string) => expect(nintendo.indexOf(nueva), nueva).toBe(nintendo.indexOf(hermana) + 1);
+    despuesDe('estuche-rigido-vidrio-switch-2', 'estuche-rigido-poliester-vidrio-switch-2');
+    despuesDe('kit-5en1-nintendo-switch-2', 'kit-5en1-estuche-rigido-grip-ergonomico-switch-2');
+    despuesDe('kit-estuche-eva-carcasa-acrilica-grips-switch-2', 'kit-4en1-estuche-poliester-acrilica-grips-switch-2');
+  });
+
+  it('la categoría cables-y-adaptadores tiene sus 3 productos en orden', () => {
+    const cables = site.categorias.find((categoria: { slug: string }) => categoria.slug === 'cables-y-adaptadores');
+    expect(cables.productos).toEqual(['cable-usb-c-usb-c-100w-1m', 'cable-usb-a-usb-c-6a-1m', 'hub-usb-c-6en1-hdmi-4k']);
+    expect(site.categorias.map((categoria: { slug: string }) => categoria.slug)).toEqual([
+      'nintendo-switch',
+      'playstation-5',
+      'audio',
+      'cables-y-adaptadores',
+    ]);
   });
 
   it('la categoría audio tiene exactamente 3 productos y no incluye el duplicado colapsado', () => {
@@ -87,6 +113,25 @@ describe('consistencia site.json vs colección de productos', () => {
       'audifonos-bluetooth-open-ear',
     ]);
     expect(slugsDeContenido).not.toContain('audifonos-usb-c-blanco');
+  });
+});
+
+describe('páginas de categoría', () => {
+  const paginasDir = path.resolve(dirname, '../../content/paginas');
+
+  it.each(site.categorias as Array<{ slug: string; nombre: string }>)('$slug tiene su página de categoría con título y encabezado', ({ slug, nombre }) => {
+    const { data, content } = matter(readFileSync(path.join(paginasDir, `${slug}.md`), 'utf-8'));
+    expect(data).toEqual({ titulo: nombre, slug, tipo: 'categoria' });
+    expect(content.trim().startsWith('# ')).toBe(true);
+  });
+
+  it('la página de cables y adaptadores presenta cables USB-C y el hub con HDMI 4K', () => {
+    const { content } = matter(readFileSync(path.join(paginasDir, 'cables-y-adaptadores.md'), 'utf-8'));
+    expect(content.trim().startsWith('# Cables y adaptadores\n')).toBe(true);
+    expect(content).toContain('Compra directo en Mercado Libre y recibe en cualquier punto de Chile vía Mercado Envíos.');
+    expect(content).toContain(
+      'Cables USB-C de carga rápida y datos, y un hub adaptador con salida HDMI 4K, para tu celular, tablet o notebook.',
+    );
   });
 });
 
@@ -134,7 +179,8 @@ describe('barrido agas-context.nuevo: filtro de estado y familias remapeadas', (
     const producto = productos.find(({ data }) => data.slug === 'audifonos-usb-c-manos-libres');
     expect(producto).toBeDefined();
     expect(producto?.data.permalink).toContain('MLC-2035097907');
-    expect(producto?.data.reviews).toBeUndefined();
+    expect(producto?.data.reviews.cantidad).toBe(1);
+    expect(producto?.data.reviews.promedio).toBe(5);
   });
 
   it('kit-funda-acrilica-grips-control-ps5 es familia con 2 miembros Transparente/Negro y reviews agregadas', () => {
@@ -147,8 +193,8 @@ describe('barrido agas-context.nuevo: filtro de estado y familias remapeadas', (
       'Negro',
     ]);
     expect(producto?.data.reviews).toBeDefined();
-    expect(producto?.data.reviews.cantidad).toBe(2);
-    expect(producto?.data.reviews.promedio).toBe(5);
+    expect(producto?.data.reviews.cantidad).toBe(3);
+    expect(producto?.data.reviews.promedio).toBe(4.7);
     const comentarios = producto?.data.reviews.comentarios as Array<{ fecha: string; texto: string }>;
     expect(new Set(comentarios.map((c) => c.fecha + c.texto)).size).toBe(comentarios.length);
   });
@@ -166,14 +212,13 @@ describe('barrido agas-context.nuevo: filtro de estado y familias remapeadas', (
     expect(producto?.data.reviews.promedio).toBe(4);
   });
 
-  it('audifonos-bluetooth-open-ear es familia con 3 miembros Negro/Violeta/Amarillo', () => {
+  it('audifonos-bluetooth-open-ear es familia con 2 miembros Violeta/Amarillo, sin el negro pausado', () => {
     const producto = productos.find(({ data }) => data.slug === 'audifonos-bluetooth-open-ear');
     expect(producto).toBeDefined();
     expect(producto?.data.tipo).toBe('familia');
-    expect(producto?.data.miembros).toHaveLength(3);
+    expect(producto?.data.miembros).toHaveLength(2);
     expect(producto?.data.miembros.map((miembro: { atributos: { color: string } }) => miembro.atributos.color).sort()).toEqual([
       'Amarillo',
-      'Negro',
       'Violeta',
     ]);
   });

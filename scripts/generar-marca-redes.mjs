@@ -33,7 +33,7 @@ const FUENTE_INTER = 'Inter';
 
 const ANCHO_LAMINA = 1080;
 const ALTO_LAMINA = 1350;
-const NUMERO_LAMINAS = 6;
+const NUMERO_LAMINAS = 7;
 const ANCHO_TIRA = ANCHO_LAMINA * NUMERO_LAMINAS;
 const MARGEN = 96;
 const BORDE_INFERIOR_CONTENIDO = ALTO_LAMINA - MARGEN;
@@ -121,8 +121,26 @@ async function medirAnchoTexto(texto, { fuente, fontSize, letterSpacing }) {
   return anchoVisible(buffer);
 }
 
+const PALABRA_CORTA = 2;
+
+function unirPalabrasCortas(texto) {
+  const tokens = [];
+  let pendiente = '';
+  for (const palabra of texto.split(' ')) {
+    const unida = pendiente ? `${pendiente} ${palabra}` : palabra;
+    if (palabra.replace(/[.,:;]/g, '').length <= PALABRA_CORTA) {
+      pendiente = unida;
+    } else {
+      tokens.push(unida);
+      pendiente = '';
+    }
+  }
+  if (pendiente) tokens.push(pendiente);
+  return tokens;
+}
+
 export async function partirEnLineas(texto, opts) {
-  const palabras = texto.split(' ');
+  const palabras = unirPalabrasCortas(texto);
   const anchoPalabras = await Promise.all(palabras.map((palabra) => medirAnchoTexto(palabra, opts)));
   const indicePalabraExcedida = anchoPalabras.findIndex((ancho) => ancho > opts.maxWidth);
   if (indicePalabraExcedida !== -1) {
@@ -508,7 +526,7 @@ async function svgLaminaCategoria({ offsetX, indiceLamina, categoria, posicionTi
   return `${tile}\n${eyebrow}\n${nombre}\n${resumen}\n${pie}`;
 }
 
-async function svgLamina6({ offsetX, site, dominio }) {
+async function svgLamina7({ offsetX, site, dominio }) {
   const pieAltura = 33;
   const eyebrowAltura = 33;
   const sellosAltura = site.sellosConfianza.length * 48 + (site.sellosConfianza.length - 1) * GAP_ENTRE_SELLOS;
@@ -522,7 +540,7 @@ async function svgLamina6({ offsetX, site, dominio }) {
   const eyebrowBottom = sellosTop - GAP_DEFAULT;
   const eyebrowTop = eyebrowBottom - eyebrowAltura;
 
-  verificarBloquesEnLaCaja('la lámina 6', [
+  verificarBloquesEnLaCaja('la lámina 7', [
     { top: eyebrowTop, bottom: eyebrowBottom },
     { top: sellosTop, bottom: sellosBottom },
     { top: ctaTop, bottom: ctaBottom },
@@ -568,7 +586,7 @@ async function svgLamina6({ offsetX, site, dominio }) {
     textoCta,
   )}`;
 
-  const pie = svgPie({ offsetX, top: pieTop, indiceActual: 5, dominio });
+  const pie = svgPie({ offsetX, top: pieTop, indiceActual: 6, dominio });
 
   return `${eyebrow}\n${sellos}\n${cta}\n${pie}`;
 }
@@ -612,7 +630,8 @@ function svgConstelacionYcruces() {
     { x: 2088, y: 765, lado: 144 },
     { x: 3156, y: 330, lado: 168 },
     { x: 4254, y: 885, lado: 132 },
-    { x: 5316, y: 435, lado: 168 },
+    { x: 5316, y: 330, lado: 168 },
+    { x: 6396, y: 435, lado: 168 },
   ]
     .map(svgBaldosaFantasma)
     .join('\n');
@@ -621,9 +640,9 @@ function svgConstelacionYcruces() {
 }
 
 export async function svgCarrusel(site, fuenteBold) {
-  if (site.categorias.length !== 3) {
+  if (site.categorias.length !== 4) {
     throw new Error(
-      `El layout del carrusel de 6 láminas asume exactamente 3 categorías; site.json tiene ${site.categorias.length}.`,
+      `El layout del carrusel de 7 láminas asume exactamente 4 categorías; site.json tiene ${site.categorias.length}.`,
     );
   }
 
@@ -632,7 +651,7 @@ export async function svgCarrusel(site, fuenteBold) {
   const lamina1 = await svgLamina1({ offsetX: 0, site, dominio, fuenteBold });
   const lamina2 = await svgLamina2({ offsetX: ANCHO_LAMINA, site, dominio });
 
-  const posicionesTile = ['derecha', 'izquierda', 'derecha'];
+  const posicionesTile = ['derecha', 'izquierda', 'derecha', 'izquierda'];
   const laminasCategoria = [];
   for (let indice = 0; indice < site.categorias.length; indice++) {
     laminasCategoria.push(
@@ -647,7 +666,7 @@ export async function svgCarrusel(site, fuenteBold) {
     );
   }
 
-  const lamina6 = await svgLamina6({ offsetX: ANCHO_LAMINA * 5, site, dominio });
+  const lamina7 = await svgLamina7({ offsetX: ANCHO_LAMINA * 6, site, dominio });
 
   const constelacion = svgConstelacionYcruces();
 
@@ -657,7 +676,7 @@ export async function svgCarrusel(site, fuenteBold) {
     ${lamina1}
     ${lamina2}
     ${laminasCategoria.join('\n')}
-    ${lamina6}
+    ${lamina7}
     ${constelacion}
   </svg>`;
 

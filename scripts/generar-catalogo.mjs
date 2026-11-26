@@ -17,6 +17,7 @@ export const REGLAS_CATEGORIA = [
   { patron: /audifonos|audífonos|manos libres/i, categoria: 'audio' },
   { patron: /ps5|ps4|xbox|joystick|control/i, categoria: 'playstation-5' },
   { patron: /switch|nintendo/i, categoria: 'nintendo-switch' },
+  { patron: /cable|hub|adaptador/i, categoria: 'cables-y-adaptadores' },
 ];
 
 export const SLUG_MAP = [
@@ -31,7 +32,14 @@ export const SLUG_MAP = [
   { prefijo: 'MLC1880083137', slug: 'pack-3-laminas-vidrio-switch-2', titulo: 'Pack x3 Lámina Mica Vidrio Switch 2' },
   { prefijo: 'MLC3412797212', slug: 'set-9en1-nintendo-switch-2', titulo: 'Set Switch 2 Estuche Mica Fundas Grips Carcasa (9 en 1)' },
   { prefijo: 'MLC3384790604', slug: 'estuche-rigido-vidrio-switch-2', titulo: 'Estuche Rígido Switch 2 + Lámina Vidrio Negro' },
+  { prefijo: 'MLC4715396638', slug: 'estuche-rigido-poliester-vidrio-switch-2', titulo: 'Estuche Rígido Poliéster Trenzado Switch 2 + Lámina Vidrio' },
   { prefijo: 'MLC1813007563', slug: 'kit-5en1-nintendo-switch-2', titulo: 'Kit 5en1 Switch 2 Estuche Grip Case Vidrio' },
+  {
+    prefijo: 'familia-kit-5en1-para-switch-2-estuche-rigido-gr',
+    slug: 'kit-5en1-estuche-rigido-grip-ergonomico-switch-2',
+    titulo: 'Kit 5en1 Switch 2 Estuche Rígido Grip Ergonómico Vidrio',
+    coloresMiembros: { MLC2450976939: 'Negro', MLC2450976937: 'Negro con detalles azul y rojo' },
+  },
   { prefijo: 'MLC1801369167', slug: 'estuche-goma-rigido-switch-2', titulo: 'Estuche Goma Negro Rígido Switch 2' },
   { prefijo: 'MLC1961379387', slug: 'kit-estuche-eva-switch-2', titulo: 'Kit Estuche EVA Lámina Vidrio Grips Switch 2' },
   { prefijo: 'familia-carcasa-funda-acrilica-transparente-para', slug: 'carcasa-acrilica-nintendo-switch-2', titulo: 'Carcasa Funda Acrílica Nintendo Switch 2' },
@@ -40,6 +48,13 @@ export const SLUG_MAP = [
     prefijo: 'familia-kit-estuche-eva-carcasa-acrilica-lamina',
     slug: 'kit-estuche-eva-carcasa-acrilica-grips-switch-2',
     titulo: 'Kit Estuche EVA Carcasa Acrílica Lámina Grips Switch 2',
+    agruparPorDiseno: true,
+    etiquetas: { grupo: 'Carcasa', opcion: 'Grips' },
+  },
+  {
+    prefijo: 'familia-kit-4en1-para-switch-2-estuche-lamina-vi',
+    slug: 'kit-4en1-estuche-poliester-acrilica-grips-switch-2',
+    titulo: 'Kit 4en1 Estuche Poliéster Carcasa Acrílica Lámina Grips Switch 2',
     agruparPorDiseno: true,
     etiquetas: { grupo: 'Carcasa', opcion: 'Grips' },
   },
@@ -70,6 +85,9 @@ export const SLUG_MAP = [
   { prefijo: 'MLC2035097907', slug: 'audifonos-usb-c-manos-libres', titulo: 'Audífonos Manos Libres Tipo C para Celular' },
   { prefijo: 'familia-audifonos-bluetooth-tws-ultrapods-pro-in', slug: 'audifonos-bluetooth-tws', titulo: 'Audífonos Bluetooth TWS Ultrapods Pro' },
   { prefijo: 'familia-audifonos-bluetooth-inalambricos-open-ea', slug: 'audifonos-bluetooth-open-ear', titulo: 'Audífonos Bluetooth Open Ear Clip-On TWS' },
+  { prefijo: 'MLC4701013854', slug: 'cable-usb-c-usb-c-100w-1m', titulo: 'Cable USB-C a USB-C 100W Carga Rápida y Datos 1 m' },
+  { prefijo: 'MLC2418596229', slug: 'cable-usb-a-usb-c-6a-1m', titulo: 'Cable USB-A a USB-C 6A Carga Rápida y Datos 1 m' },
+  { prefijo: 'MLC2435028841', slug: 'hub-usb-c-6en1-hdmi-4k', titulo: 'Hub Adaptador USB-C 6 en 1 HDMI 4K, USB, PD y Lector SD/TF' },
 ];
 
 export const COLORES_FUNDAS_PS5 = ['Amarillo', 'Azul', 'Blanco', 'Gris', 'Morado', 'Negro', 'Rojo', 'Rosado', 'Verde'];

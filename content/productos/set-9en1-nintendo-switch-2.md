@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3412797212-set-para-nintendo-switch-2-estuche-mica-fundas-grips-carcasa-_JM
 condicion: new
 precioReferencial: 21990
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Protege tu inversión y lleva tu experiencia de juego a cualquier lugar con
   este kit de protección completo 9 en 1, diseñado exclusivamente para la nueva
@@ -99,16 +99,24 @@ faqs:
       pensado principalmente para cables, audífonos, correas y los cartuchos de
       juego.
 reviews:
-  promedio: 4.8
-  cantidad: 5
+  promedio: 4.9
+  cantidad: 7
   distribucion:
     '4': 1
-    '5': 4
+    '5': 6
   comentarios:
+    - estrellas: 5
+      titulo: Excelente
+      texto: Muy buen producto y completo.
+      fecha: '2026-11-16'
     - estrellas: 5
       titulo: Excelente
       texto: "Excelente, todo completo \U0001F601."
       fecha: '2026-08-24'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Bastante cómodo y util.
+      fecha: '2026-11-13'
     - estrellas: 5
       titulo: Excelente
       texto: Excelente calidad.

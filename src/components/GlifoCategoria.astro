@@ -51,7 +51,18 @@ const { slug, class: className = '' } = Astro.props;
     )
   }
   {
-    !['nintendo-switch', 'playstation-5', 'audio'].includes(slug) && (
+    slug === 'cables-y-adaptadores' && (
+      <>
+        <rect x="3.5" y="5" width="5" height="5.5" rx="1.5" />
+        <path d="M4.75 5V3.5h2.5V5" />
+        <rect x="15.5" y="13.5" width="5" height="5.5" rx="1.5" />
+        <path d="M16.75 19v1.5h2.5V19" />
+        <path d="M6 10.5V15a3 3 0 0 0 6 0V9a3 3 0 0 1 6 0v4.5" />
+      </>
+    )
+  }
+  {
+    !['nintendo-switch', 'playstation-5', 'audio', 'cables-y-adaptadores'].includes(slug) && (
       <>
         <path d="M6.5 18 12 6l5.5 12" />
         <path d="M9 13.5h6" />

@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-4602520478-kit-carcasa-acrilica-lamina-vidrio-para-nintendo-switch-2-negro-_JM
 condicion: new
 precioReferencial: 19990
-fechaPrecio: '2026-10-29'
+fechaPrecio: '2026-11-26'
 resumen: >-
   Protege tu nueva consola desde el primer día con este kit completo que incluye
   una carcasa funda acrílica y una lámina mica de vidrio templado, diseñados

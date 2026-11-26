@@ -109,10 +109,13 @@ class Escenario:
         self.comandos = []
         self.respuestas = {}
         self.llamadas = []
+        self.autorizaciones = []
         self.esperas = []
         monkeypatch.setattr(subprocess, "run", self._psql)
         monkeypatch.setattr(
-            requests.Session, "get", lambda sesion, url, params=None, timeout=None: self._get(url, params)
+            requests.Session,
+            "get",
+            lambda sesion, url, params=None, timeout=None: self._get(url, params, sesion),
         )
         monkeypatch.setattr(time, "sleep", self.esperas.append)
         self.monkeypatch = monkeypatch
@@ -147,9 +150,10 @@ class Escenario:
     def responder(self, ruta, *secuencia):
         self.respuestas[ruta] = list(secuencia)
 
-    def _get(self, url, params):
+    def _get(self, url, params, sesion):
         ruta = url.removeprefix(self.modulo.ML_API_BASE)
         self.llamadas.append((ruta, params))
+        self.autorizaciones.append(sesion.headers.get("Authorization"))
         secuencia = self.respuestas.get(ruta)
         if secuencia is None:
             return self._por_defecto(ruta)
