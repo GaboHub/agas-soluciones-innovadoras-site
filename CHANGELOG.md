@@ -9,6 +9,39 @@ del README.
 
 ## [Unreleased]
 
+### Agregado
+
+- Estado agotado: una ficha sin publicación activa (suelta `paused`, o familia
+  con todos sus miembros `paused`) lleva `agotado: true`, muestra «Agotado por
+  ahora» en lugar del aviso de despacho, declara `OutOfStock` en el JSON-LD,
+  lleva el sufijo `; agotado por ahora` en `llms.txt` y no entra entre las más
+  reseñadas de la home (`grep -l '^agotado: true' content/productos/*.md | wc -l` → 6).
+- Fichas `kit-grip-case-ergonomico-lamina-vidrio-switch-2` y
+  `pack-2-laminas-vidrio-nintendo-switch` (esta última agotada): el catálogo queda en 35 fichas
+  (`ls content/productos | wc -l` → 35) y Nintendo Switch en 21
+  (`grep -l '^categoria: nintendo-switch' content/productos/*.md | wc -l` → 21).
+- Cupones de seguidores: 2 vigentes
+  (`node -p "require('./src/data/promociones.json').cupones.length"` → 2).
+- El generador falla antes de escribir si un prefijo de `SLUG_MAP` es prefijo
+  de otro.
+
+### Cambiado
+
+- El generador publica sueltas y miembros de familia `paused` además de los
+  `active`; la deduplicación de catálogo considera solo sueltas activas.
+- Reseñas: 80 con promedio 4,7
+  (`node -p "const r=require('./src/data/resenas.json');[r.totalReviews,r.promedioGeneral]"`).
+
+### Corregido
+
+- Las preguntas frecuentes compuestas de una ficha se unen en una sola.
+- Una familia sin miembros publicables ya no consume el prefijo de la ficha
+  mapeada.
+
+### Quitado
+
+- Campaña Black Friday, vencida.
+
 ## [1.8.0] - 2026-11-26
 
 ### Agregado

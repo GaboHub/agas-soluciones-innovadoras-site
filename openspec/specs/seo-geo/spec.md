@@ -69,13 +69,17 @@ Cada página SHALL emitir los bloques JSON-LD de esta tabla y ninguno con valore
 - **THEN** los `@type` de sus bloques son exactamente los de la tabla para su tipo de página
 
 ### Requirement: Oferta de producto
-Toda `Offer` SHALL llevar `url` al link de Mercado Libre de su opción, `price` igual al precio referencial, `priceCurrency` `CLP`, `availability` `https://schema.org/InStock`, `itemCondition` mapeado desde `condicion` (`new` → `NewCondition`, `used` → `UsedCondition`, `refurbished` → `RefurbishedCondition`) y `seller` con `@id` de la organización.
+Toda `Offer` SHALL llevar `url` al link de Mercado Libre de su opción, `price` igual al precio referencial, `priceCurrency` `CLP`, `availability` `https://schema.org/OutOfStock` si la ficha lleva `agotado: true` y `https://schema.org/InStock` si no, `itemCondition` mapeado desde `condicion` (`new` → `NewCondition`, `used` → `UsedCondition`, `refurbished` → `RefurbishedCondition`) y `seller` con `@id` de la organización.
 
 #### Scenario: Oferta completa
-- **WHEN** se serializa la oferta de una ficha con `condicion: new`
+- **WHEN** se serializa la oferta de una ficha con `condicion: new` sin `agotado`
 - **THEN** trae `availability` `InStock`, `itemCondition` `NewCondition` y `seller` `{"@id": "https://agassoluciones.cl/#organizacion"}`
 
-Rationale: el sitio publica solo publicaciones activas en Mercado Libre, que son las que tienen stock disponible.
+#### Scenario: Oferta de ficha agotada
+- **WHEN** se serializan las ofertas de una ficha con `agotado: true`
+- **THEN** toda `Offer` de la ficha trae `availability` `OutOfStock`
+
+Rationale: una ficha agotada conserva su URL; `availability` declara que hoy no se puede comprar.
 
 ### Requirement: Producto simple
 Una ficha `simple` SHALL emitir `Product` con `name`, `description`, `brand`, hasta 4 imágenes absolutas, una `Offer` y `aggregateRating` solo si la ficha tiene reseñas con cantidad mayor que 0.
@@ -193,7 +197,7 @@ El HTML servido de cada ficha SHALL contener, sin ejecutar JavaScript, el títul
 | Bloque | Formato |
 | --- | --- |
 | Cabecera | `# <site.nombre>`, `> <site.descripcion>`, líneas `Tienda en Mercado Libre: <mercadolibre.tienda>` y `Página oficial en Mercado Libre: <mercadolibre.paginaOficial>` |
-| `## Catálogo` | un `### <nombre de categoría>` por categoría de `site.json`, en su orden, y bajo cada uno una línea por ficha en el orden declarado: `- [<titulo>](https://agassoluciones.cl/productos/<slug>/): precio referencial $<miles es-CL> al <DD-MM-AAAA>; en Mercado Libre: <permalink>` |
+| `## Catálogo` | un `### <nombre de categoría>` por categoría de `site.json`, en su orden, y bajo cada uno una línea por ficha en el orden declarado: `- [<titulo>](https://agassoluciones.cl/productos/<slug>/): precio referencial $<miles es-CL> al <DD-MM-AAAA>; en Mercado Libre: <permalink>`, terminada en `; agotado por ahora` si la ficha lleva `agotado: true` |
 | `## Guías` | si hay guías, ordenadas por título: `- [<titulo>](https://agassoluciones.cl/guias/<slug>/): <descripcion>` |
 | `## Promociones` | ver requirement de promociones en `llms.txt` |
 | `## Más información` | `- [Preguntas frecuentes](https://agassoluciones.cl/preguntas-frecuentes/)` y `- [Contacto](https://agassoluciones.cl/contacto/)` |
@@ -201,6 +205,10 @@ El HTML servido de cada ficha SHALL contener, sin ejecutar JavaScript, el títul
 #### Scenario: Una línea por ficha
 - **WHEN** se construye el sitio
 - **THEN** `/llms.txt` tiene una línea de catálogo por ficha, bajo el encabezado de su categoría, y ninguna otra
+
+#### Scenario: Ficha agotada en el catálogo
+- **WHEN** una ficha lleva `agotado: true`
+- **THEN** su línea de catálogo termina en `; agotado por ahora` y la de una ficha sin `agotado` no
 
 #### Scenario: Datos de cabecera
 - **WHEN** se lee la cabecera

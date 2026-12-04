@@ -160,10 +160,16 @@ barrido desde `../agas-context` (configurable con la variable de entorno
 
 `llms.txt` no lo escribe el script: lo construye el build (`src/pages/llms.txt.ts`).
 
-El script es idempotente: borra y vuelve a crear todo lo que produce. Antes de
-resolver duplicados de catálogo o armar familias, descarta las publicaciones
-(y los miembros de familia) cuyo estado no es `active`, para que una
-publicación de catálogo cerrada nunca le gane a su gemela activa. Al agregar
+El script es idempotente: borra y vuelve a crear todo lo que produce. Publica
+sueltas y miembros de familia `active` o `paused` y descarta los demás con
+aviso. Una ficha sin publicación activa sale con `agotado: true`: muestra
+«Agotado por ahora» en lugar del aviso de despacho, declara `OutOfStock` en el
+JSON-LD, lleva el sufijo `; agotado por ahora` en `llms.txt` y no entra entre
+las más reseñadas de la home. Una suelta `paused` con gemela suelta `active` se
+descarta, y la deduplicación de catálogo considera solo sueltas activas, para
+que una publicación de catálogo cerrada nunca le gane a su gemela activa. Los
+prefijos de `SLUG_MAP` no pueden ser prefijo uno de otro: el generador falla
+antes de escribir. Al agregar
 reseñas de los miembros no-catálogo de una familia genérica, deduplica por
 firma del bloque (promedio, cantidad, distribución y comentarios): Mercado
 Libre replica el mismo bloque de reseñas en varios miembros de una familia, y

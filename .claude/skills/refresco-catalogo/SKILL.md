@@ -11,7 +11,9 @@ cambiaron conteos por categoría) → gates → cierre documental. Contratos en
 
 ## 1. Prerrequisitos
 
-- El contenedor `pg-dev` tiene que estar corriendo: `docker ps`.
+- El contenedor `pg-dev` tiene que estar corriendo: `docker ps`. Si no existe,
+  se recrea con `docker compose up -d postgres` desde `/home/gabs/workspace`;
+  los datos viven en el volumen `workspace_pgdata`.
 - Token de Mercado Libre vigente en la base:
   ```sh
   docker exec pg-dev psql -U agas -d mi_app_ml -At -c \
@@ -127,21 +129,25 @@ reseñas. Lee la salida por advertencias e interpreta cada una:
 
 | Advertencia | Qué significa | Acción |
 | :--- | :--- | :--- |
-| Estado `closed` (u otro no `active`), se descarta | Publicación cerrada en Mercado Libre | Esperado; no hacer nada salvo que era la única del slug (ver fila siguiente) |
+| Estado `closed` u otro estado que no sea `active` ni `paused`, se descarta | Publicación cerrada en Mercado Libre | Esperado; no hacer nada salvo que era la única del slug (ver fila siguiente) |
+| Sin publicación activa, ficha agotada | Suelta `paused` o familia con todos sus miembros `paused` | Esperado: la ficha queda en `site.json` con `agotado: true` y vuelve sola al reponer stock |
+| Estado `paused` con gemela activa, se descarta | Suelta `paused` que comparte `user_product_id` con una suelta `active` | Esperado; no hacer nada |
+| Familia sin miembros activos, se omite | Familia sin miembros publicables | Revisar si salió del catálogo; si es así, quitar su entrada de `SLUG_MAP` (ver «Producto nuevo o retirado») |
+| "Prefijos solapados en SLUG_MAP" (el generador falla antes de escribir) | Un `prefijo` de `SLUG_MAP` es prefijo de otro | Corregir `SLUG_MAP` |
 | Duplicada de una publicación de catálogo | Hay una gemela de catálogo activa para el mismo `user_product_id` | Esperado si la gemela sigue viva; revisar si el slug quedó apuntando a la publicación correcta |
 | "No se encontró carpeta para el prefijo X" | Una publicación suelta que estaba mapeada por prefijo pasó a formar parte de una familia, o desapareció de Mercado Libre | Actualizar el `prefijo` de esa entrada en `SLUG_MAP`, o si el producto salió del catálogo, quitar la entrada y removerlo de `site.json`, `textos-productos.json` y los tests |
 | "Carpeta sin mapeo explícito" | Publicación o familia nueva sin entrada en `SLUG_MAP` | Elegir slug y título en `SLUG_MAP`; si es una familia cuyos títulos de miembro no terminan en un nombre de color, agregar `coloresMiembros` con el color por ML item id; si los miembros forman una matriz diseño × color (sufijo de título `<diseño> <color>`), `agruparPorDiseno: true` (layout de grupos, como `fundas-silicona-grips-control-ps5`), y `etiquetas: { grupo, opcion }` cuando «Diseño»/«Color» no describen bien los ejes (caso pixel: «Funda»/«Grips») |
 | "no matcheó ninguna regla de categoría" | Producto que ninguna regla de `REGLAS_CATEGORIA` reconoce | Ajustar `REGLAS_CATEGORIA` |
 
-El generador descarta publicaciones (y miembros de familia) cuyo estado no es
-`active` ANTES de resolver duplicados de catálogo: evita que una publicación
-de catálogo cerrada le gane a su gemela activa y quede publicado un link
-muerto.
+El generador publica sueltas y miembros `active` o `paused` y descarta los
+demás ANTES de resolver duplicados de catálogo, que considera solo sueltas
+activas: evita que una publicación de catálogo cerrada le gane a su gemela
+activa y quede publicado un link muerto.
 
 ## 4. Producto nuevo o retirado
 
 Si el barrido trajo un producto nuevo o sacó uno del catálogo, actualizar en
-el mismo cambio:
+el mismo cambio (una publicación pausada no retira su ficha, solo la cerrada):
 
 - `src/data/site.json`: `categorias[].productos` de la categoría afectada, y
   su `resumen` si el conteo lo amerita.
@@ -273,6 +279,9 @@ push solo cuando el usuario lo pida, según el flujo de `README.md`.
 - **Publicación de catálogo cerrada con gemela activa**: el filtro de estado
   corre antes de la detección de duplicados, precisamente para que esto no
   pase.
+- **Familia que baja a 10 opciones o menos**: pasa de select a botones
+  (`UMBRAL_SELECT` en `FichaProducto.tsx`) y rompe los e2e que suponen select.
+- **Muestras e2e por estructura**: excluyen fichas agotadas.
 - **`../agas-context` solo lo escribe `npm run barrido`**, nunca a mano; un
   dato mal capturado se corrige en el script de barrido o en el generador, no
   editando el markdown exportado.
