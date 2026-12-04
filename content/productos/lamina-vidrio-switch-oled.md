@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3571625690-lamina-protectora-vidrio-templado-para-nintendo-switch-oled-_JM
 condicion: new
 precioReferencial: 5250
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Protege la pantalla de tu consola con nuestra lámina de vidrio templado
   Premium, diseñada específicamente con corte láser 1:1 para la Nintendo Switch
@@ -51,7 +51,7 @@ faqs:
       7 pulgadas de la Switch OLED. La versión anterior tiene pantalla más
       pequeña (6.2 pulgadas) y la Switch 2 tiene una pantalla mas grande (7.9
       pulgadas) por lo que no encajará.
-  - pregunta: ¿Quedan burbujas?
+  - pregunta: ¿Es difícil de instalar? ¿Quedan burbujas?
     respuesta: >-
       La instalación es muy sencilla. Gracias al kit de limpieza incluido,
       puedes preparar la superficie eliminando todo el polvo y grasa antes de

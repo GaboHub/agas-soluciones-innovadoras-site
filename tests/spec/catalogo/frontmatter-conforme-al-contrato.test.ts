@@ -70,6 +70,12 @@ describe('[catalogo] Frontmatter conforme al contrato', () => {
     expect(esquema.safeParse({ ...fichaValida, reviews: { ...reviewsValidas, comentarios: [comentarioFuera] } }).success).toBe(false);
   });
 
+  it('Agotado falso', () => {
+    expect(esquema.safeParse({ ...fichaValida, agotado: false }).success).toBe(false);
+    expect(esquema.safeParse({ ...fichaValida, agotado: true }).success).toBe(true);
+    expect(esquema.safeParse(fichaValida).success).toBe(true);
+  });
+
   it('campos obligatorios: condición, fecha y permalink', () => {
     expect(esquema.safeParse({ ...fichaValida, condicion: 'roto' }).success).toBe(false);
     expect(esquema.safeParse({ ...fichaValida, fechaPrecio: '09-03-2031' }).success).toBe(false);

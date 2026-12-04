@@ -19,7 +19,7 @@ test.describe('[seo-geo] llms.txt construido con el sitio', () => {
     for (const ficha of muestras.fichas) {
       const linea = lineas.filter((candidata) => candidata.includes(`https://agassoluciones.cl/productos/${ficha.slug}/`));
       expect(linea).toEqual([
-        `- [${ficha.titulo}](https://agassoluciones.cl/productos/${ficha.slug}/): precio referencial ${clp(ficha.precioReferencial)} al ${fecha(ficha.fechaPrecio)}; en Mercado Libre: ${ficha.permalink}`,
+        `- [${ficha.titulo}](https://agassoluciones.cl/productos/${ficha.slug}/): precio referencial ${clp(ficha.precioReferencial)} al ${fecha(ficha.fechaPrecio)}; en Mercado Libre: ${ficha.permalink}${ficha.agotado ? '; agotado por ahora' : ''}`,
       ]);
     }
     const encabezados = texto.split('\n').filter((linea) => linea.startsWith('### '));

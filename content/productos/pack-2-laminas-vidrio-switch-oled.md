@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3572542490-pack-2-lamina-vidrio-templado-para-nintendo-switch-oled-_JM
 condicion: new
 precioReferencial: 10500
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Asegura el doble de protección para tu consola con nuestro Pack de 2 Láminas
   de Vidrio Templado Premium, diseñadas específicamente con corte láser 1:1 para
@@ -66,7 +66,7 @@ faqs:
       7 pulgadas de la Switch OLED. La versión anterior tiene pantalla más
       pequeña (6.2 pulgadas) y la Switch 2 tiene una pantalla mas grande (7.9
       pulgadas) por lo que no encajará.
-  - pregunta: ¿Quedan burbujas?
+  - pregunta: ¿Es difícil de instalar? ¿Quedan burbujas?
     respuesta: >-
       Es muy sencillo. Al tener dos kits de limpieza completos, puedes preparar
       la superficie perfectamente cada vez. Si la pantalla está limpia y

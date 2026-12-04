@@ -6,7 +6,7 @@
 
 - **ML Item ID:** MLC4001
 - **Link:** https://articulo.mercadolibre.cl/MLC-4001-familia-vacia-fixture-azul-_JM
-- **Estado:** paused
+- **Estado:** closed
 - **Condición:** new
 - **Catálogo:** No
 - **Familia ML:** Familia Vacia Fixture Azul (user_product_id MLCU800)

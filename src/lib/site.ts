@@ -17,6 +17,7 @@ export interface SiteData {
   ubicacion: string;
   cobertura: string;
   envio: string;
+  avisoAgotado: string;
   direccion: {
     localidad: string;
     region: string;

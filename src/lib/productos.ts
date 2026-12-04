@@ -42,7 +42,11 @@ export function ordenarPorResenas<T extends ConResenas>(productos: T[], cantidad
 }
 
 export async function getProductosDestacados(cantidad = 4): Promise<Producto[]> {
-  return ordenarPorResenas(await getProductos(), cantidad);
+  const productos = await getProductos();
+  return ordenarPorResenas(
+    productos.filter((producto) => !producto.data.agotado),
+    cantidad,
+  );
 }
 
 export function atributosDeProducto(producto: Producto): string[] {

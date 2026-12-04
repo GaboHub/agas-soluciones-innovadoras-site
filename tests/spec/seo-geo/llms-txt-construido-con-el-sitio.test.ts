@@ -19,6 +19,16 @@ describe('[seo-geo] llms.txt construido con el sitio', () => {
     expect(catalogo.findIndex((l) => l.includes('ficha-a1'))).toBeGreaterThan(catalogo.indexOf('### Categoría Alfa'));
   });
 
+  it('Ficha agotada en el catálogo', () => {
+    const fichas = fichasDePrueba.map((ficha) => (ficha.slug === 'ficha-b1' ? { ...ficha, agotado: true as const } : ficha));
+    const catalogo = lineas(construirLlmsTxt(entradaDePrueba({ fichas }))).filter((linea) => linea.startsWith('- [Ficha'));
+    expect(catalogo.filter((linea) => linea.endsWith('; agotado por ahora'))).toEqual([
+      '- [Ficha B1](https://agassoluciones.cl/productos/ficha-b1/): precio referencial $4.490 al 09-03-2031; en Mercado Libre: https://articulo.mercadolibre.cl/MLC-2-ficha-b1; agotado por ahora',
+    ]);
+    expect(catalogo).toHaveLength(3);
+    expect(catalogo.filter((linea) => linea.includes('agotado'))).toHaveLength(1);
+  });
+
   it('Datos de cabecera', () => {
     const texto = construirLlmsTxt(entradaDePrueba());
     expect(lineas(texto).slice(0, 7)).toEqual([

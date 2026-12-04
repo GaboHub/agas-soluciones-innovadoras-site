@@ -10,6 +10,7 @@ const ROOT_DIR = path.resolve(dirname, '..');
 const LIMITE_IMAGENES_SIMPLE = 7;
 const LIMITE_IMAGENES_VARIANTE = 7;
 const LIMITE_IMAGENES_MIEMBRO = 7;
+const ESTADOS_PUBLICABLES = ['active', 'paused'];
 const LADO_MAYOR_MAXIMO = 800;
 const CALIDAD_WEBP = 80;
 
@@ -39,6 +40,12 @@ export const SLUG_MAP = [
     slug: 'kit-5en1-estuche-rigido-grip-ergonomico-switch-2',
     titulo: 'Kit 5en1 Switch 2 Estuche Rígido Grip Ergonómico Vidrio',
     coloresMiembros: { MLC2450976939: 'Negro', MLC2450976937: 'Negro con detalles azul y rojo' },
+  },
+  {
+    prefijo: 'familia-kit-funda-grip-case-ergonomico-lamina-vi',
+    slug: 'kit-grip-case-ergonomico-lamina-vidrio-switch-2',
+    titulo: 'Kit Grip Case Ergonómico + Lámina Vidrio Switch 2',
+    coloresMiembros: { MLC2456622471: 'Negro', MLC2456622469: 'Negro con detalles azul y rojo' },
   },
   { prefijo: 'MLC1801369167', slug: 'estuche-goma-rigido-switch-2', titulo: 'Estuche Goma Negro Rígido Switch 2' },
   { prefijo: 'MLC1961379387', slug: 'kit-estuche-eva-switch-2', titulo: 'Kit Estuche EVA Lámina Vidrio Grips Switch 2' },
@@ -166,6 +173,20 @@ export function esLineaBullet(linea) {
   return /^[\t ]*[•*-][\t ]+\S/.test(linea);
 }
 
+function agruparPreguntasSeguidas(texto, coincidencias) {
+  const grupos = [];
+  for (const coincidencia of coincidencias) {
+    const previo = grupos[grupos.length - 1];
+    const finPrevio = previo ? previo.index + previo.texto.length : 0;
+    if (previo && texto.slice(finPrevio, coincidencia.index).trim() === '') {
+      previo.texto = texto.slice(previo.index, coincidencia.index + coincidencia[0].length);
+    } else {
+      grupos.push({ index: coincidencia.index, texto: coincidencia[0] });
+    }
+  }
+  return grupos;
+}
+
 export function extraerFaqs(bloqueFaqRaw) {
   if (!bloqueFaqRaw) return [];
   const normalizado = bloqueFaqRaw
@@ -184,15 +205,15 @@ export function extraerFaqs(bloqueFaqRaw) {
     return faqs;
   }
 
-  const posiciones = [...normalizado.matchAll(/¿[^?]*\?/g)];
+  const posiciones = agruparPreguntasSeguidas(normalizado, [...normalizado.matchAll(/¿[^?]*\?/g)]);
   if (posiciones.length > 0) {
     const faqs = [];
     for (let i = 0; i < posiciones.length; i += 1) {
       const actual = posiciones[i];
       const siguiente = posiciones[i + 1];
-      const pregunta = limpiarEspacios(actual[0].replace(/\n/g, ' '));
+      const pregunta = limpiarEspacios(actual.texto.replace(/\n/g, ' '));
       const finRespuesta = siguiente ? siguiente.index : normalizado.length;
-      const respuestaCruda = normalizado.slice(actual.index + actual[0].length, finRespuesta);
+      const respuestaCruda = normalizado.slice(actual.index + actual.texto.length, finRespuesta);
       const respuesta = limpiarEspacios(respuestaCruda.replace(/\n/g, ' '));
       if (pregunta && respuesta) faqs.push({ pregunta, respuesta });
     }
@@ -591,7 +612,7 @@ export function detectarCarpetasDuplicadas(rutas, carpetas) {
   for (const carpeta of carpetas) {
     const { texto } = leerCarpetaPublicacion(rutas, carpeta);
     const meta = parseMetaCatalogo(texto);
-    if (meta.esFamilia || !meta.userProductId) continue;
+    if (meta.esFamilia || !meta.userProductId || estadoPublicacion(texto) !== 'active') continue;
     if (!porUserProductId.has(meta.userProductId)) porUserProductId.set(meta.userProductId, []);
     porUserProductId.get(meta.userProductId).push({ carpeta, esCatalogo: meta.esCatalogo });
   }
@@ -607,22 +628,46 @@ export function detectarCarpetasDuplicadas(rutas, carpetas) {
   return excluidas;
 }
 
-export function dividirMiembrosFamilia(texto) {
-  const indices = [...texto.matchAll(/\n## (.+)\n/g)];
-  const miembros = [];
-  for (let i = 0; i < indices.length; i += 1) {
-    const inicio = indices[i].index + indices[i][0].length;
-    const fin = i + 1 < indices.length ? indices[i + 1].index : texto.length;
-    const titulo = indices[i][1].trim();
-    const bloque = texto.slice(inicio, fin);
-    const estado = estadoPublicacion(bloque);
-    if (estado !== 'active') {
-      console.warn(`⚠ ${titulo}: estado ${estado}, se descarta`);
-      continue;
-    }
-    miembros.push({ titulo, bloque });
+export function descartarGemelasPausadas(rutas, carpetas) {
+  const publicaciones = carpetas.flatMap((carpeta) => {
+    const { texto } = leerCarpetaPublicacion(rutas, carpeta);
+    const { esFamilia, userProductId } = parseMetaCatalogo(texto);
+    return esFamilia || !userProductId ? [] : [{ carpeta, userProductId, estado: estadoPublicacion(texto) }];
+  });
+  const conActiva = new Set(publicaciones.filter(({ estado }) => estado === 'active').map(({ userProductId }) => userProductId));
+  const descartadas = new Set();
+  for (const { carpeta, userProductId, estado } of publicaciones) {
+    if (estado !== 'paused' || !conActiva.has(userProductId)) continue;
+    descartadas.add(carpeta);
+    console.warn(`⚠ ${carpeta}: estado paused con gemela activa, se descarta`);
   }
-  return miembros;
+  return carpetas.filter((carpeta) => !descartadas.has(carpeta));
+}
+
+function candidatosDeFamilia(texto) {
+  const indices = [...texto.matchAll(/\n## (.+)\n/g)];
+  const candidatos = indices.map((indice, i) => {
+    const inicio = indice.index + indice[0].length;
+    const fin = i + 1 < indices.length ? indices[i + 1].index : texto.length;
+    const bloque = texto.slice(inicio, fin);
+    return { titulo: indice[1].trim(), bloque, estado: estadoPublicacion(bloque) };
+  });
+  const estadoPublicado = candidatos.some(({ estado }) => estado === 'active') ? 'active' : 'paused';
+  return { candidatos, estadoPublicado };
+}
+
+export function familiaSinMiembrosPublicables(texto) {
+  const { candidatos, estadoPublicado } = candidatosDeFamilia(texto);
+  return !candidatos.some(({ estado }) => estado === estadoPublicado);
+}
+
+export function dividirMiembrosFamilia(texto) {
+  const { candidatos, estadoPublicado } = candidatosDeFamilia(texto);
+  return candidatos.filter(({ titulo, estado }) => {
+    if (estado === estadoPublicado) return true;
+    console.warn(`⚠ ${titulo}: estado ${estado}, se descarta`);
+    return false;
+  });
 }
 
 export function detectarColorYDiseno(tituloMiembro, prefijoBase) {
@@ -881,6 +926,7 @@ export function escribirMarkdownProducto(rutas, producto, fechaPrecio) {
     tipo: producto.tipo,
     permalink: producto.permalink,
     condicion: producto.condicion,
+    ...(producto.agotado && { agotado: true }),
     precioReferencial: producto.precioReferencial,
     fechaPrecio,
     resumen: producto.resumen,
@@ -972,8 +1018,19 @@ export function resolverRutas({ contexto, raiz } = {}) {
   };
 }
 
+export function validarPrefijosSolapados(slugMap) {
+  for (const [i, a] of slugMap.entries()) {
+    for (const [j, b] of slugMap.entries()) {
+      if (i !== j && b.prefijo.startsWith(a.prefijo)) {
+        throw new Error(`Prefijos solapados en SLUG_MAP: "${a.prefijo}" es prefijo de "${b.prefijo}"`);
+      }
+    }
+  }
+}
+
 export async function main(opciones = {}) {
   const { contexto, raiz, slugMap = SLUG_MAP } = opciones;
+  validarPrefijosSolapados(slugMap);
   const rutas = resolverRutas({ contexto, raiz });
   console.log(`Leyendo contexto desde: ${rutas.contexto}`);
   if (!existsSync(rutas.publicaciones)) {
@@ -988,16 +1045,17 @@ export async function main(opciones = {}) {
   const todasLasCarpetas = readdirSync(rutas.publicaciones).sort().filter((nombre) =>
     statSync(path.join(rutas.publicaciones, nombre)).isDirectory(),
   );
-  const carpetas = todasLasCarpetas.filter((carpeta) => {
+  const publicables = todasLasCarpetas.filter((carpeta) => {
     const { texto } = leerCarpetaPublicacion(rutas, carpeta);
     if (/^# Familia:/.test(texto)) return true;
     const estado = estadoPublicacion(texto);
-    if (estado !== 'active') {
+    if (!ESTADOS_PUBLICABLES.includes(estado)) {
       console.warn(`⚠ ${carpeta}: estado ${estado}, se descarta`);
       return false;
     }
     return true;
   });
+  const carpetas = descartarGemelasPausadas(rutas, publicables);
   const excluidas = detectarCarpetasDuplicadas(rutas, carpetas);
 
   const usadas = new Set();
@@ -1007,10 +1065,8 @@ export async function main(opciones = {}) {
     usadas.add(carpeta);
     const { rutaCarpeta, texto } = leerCarpetaPublicacion(rutas, carpeta);
 
-    if (/^# Familia:/.test(texto) && dividirMiembrosFamilia(texto).length === 0) {
-      console.warn(`⚠ ${config.slug}: familia sin miembros activos, se omite`);
-      return;
-    }
+    const esFamilia = /^# Familia:/.test(texto);
+    const miembros = esFamilia ? dividirMiembrosFamilia(texto) : [];
 
     console.log(`Procesando ${config.slug} (${carpeta})...`);
 
@@ -1023,6 +1079,12 @@ export async function main(opciones = {}) {
       producto = await construirProductoSimpleOVariantes(rutas, config, texto, rutaCarpeta);
     }
 
+    const agotado = (esFamilia ? miembros[0].estado : estadoPublicacion(texto)) === 'paused';
+    if (agotado) {
+      producto.agotado = true;
+      console.warn(`⚠ ${config.slug}: sin publicación activa, ficha agotada`);
+    }
+
     if (producto.categoria === 'otros') {
       console.warn(`⚠ ${config.slug}: no matcheó ninguna regla de categoría, quedó en "otros"`);
     }
@@ -1031,10 +1093,26 @@ export async function main(opciones = {}) {
     productos.push(producto);
   }
 
+  const familiasVacias = new Set(
+    carpetas.filter((carpeta) => {
+      const { texto } = leerCarpetaPublicacion(rutas, carpeta);
+      return /^# Familia:/.test(texto) && familiaSinMiembrosPublicables(texto);
+    }),
+  );
+
   for (const config of slugMap) {
-    const carpeta = carpetas.find((nombre) => nombre.startsWith(config.prefijo));
+    const coinciden = carpetas.filter((nombre) => nombre.startsWith(config.prefijo));
+    const carpeta = coinciden.find((nombre) => !familiasVacias.has(nombre));
     if (!carpeta) {
-      console.warn(`⚠ No se encontró carpeta para el prefijo ${config.prefijo}, se omite ${config.slug}`);
+      if (coinciden.length > 0) {
+        coinciden.forEach((nombre) => {
+          usadas.add(nombre);
+          dividirMiembrosFamilia(leerCarpetaPublicacion(rutas, nombre).texto);
+        });
+        console.warn(`⚠ ${config.slug}: familia sin miembros activos, se omite`);
+      } else {
+        console.warn(`⚠ No se encontró carpeta para el prefijo ${config.prefijo}, se omite ${config.slug}`);
+      }
       continue;
     }
     if (excluidas.has(carpeta)) {
@@ -1047,6 +1125,11 @@ export async function main(opciones = {}) {
   const slugsUsados = new Set(productos.map((producto) => producto.slug));
   for (const carpeta of carpetas) {
     if (usadas.has(carpeta) || excluidas.has(carpeta)) continue;
+    if (familiasVacias.has(carpeta)) {
+      dividirMiembrosFamilia(leerCarpetaPublicacion(rutas, carpeta).texto);
+      console.warn(`⚠ ${carpeta}: familia sin miembros activos, se omite`);
+      continue;
+    }
     const { texto } = leerCarpetaPublicacion(rutas, carpeta);
     const tituloCrudo = texto.match(/^# (?:Familia:\s*)?(.+)$/m)?.[1]?.trim() ?? carpeta;
     let slugAuto = slugificar(tituloCrudo);

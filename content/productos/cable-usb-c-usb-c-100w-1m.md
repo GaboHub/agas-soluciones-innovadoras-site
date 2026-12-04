@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-4701013854-cable-usb-c-a-usb-c-100w-1m-carga-rapida-y-datos-sunpin-negro-_JM
 condicion: new
 precioReferencial: 6990
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Cable USB tipo C a tipo C de 1 metro diseñado para ofrecer carga rápida de
   hasta 100W y transferencia de datos confiable.  Fabricado con un recubrimiento

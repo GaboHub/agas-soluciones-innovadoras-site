@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3543433272-pack-x2-unidades-lamina-mica-vidrio-para-nintendo-switch-2-_JM
 condicion: new
 precioReferencial: 11980
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Asegura el doble de protección para tu consola con nuestro Pack de 2 Láminas
   de Vidrio Templado Premium, diseñadas específicamente con corte láser 1:1 para
@@ -66,7 +66,7 @@ faqs:
       No, este vidrio está cortado con precisión milimétrica para la nueva
       pantalla de 7.9 pulgadas de la Switch 2. Las versiones anteriores son más
       pequeñas, por lo que no encajará.
-  - pregunta: ¿Quedan burbujas?
+  - pregunta: ¿Es difícil de instalar? ¿Quedan burbujas?
     respuesta: >-
       Es muy sencillo. Al tener dos kits de limpieza completos, puedes preparar
       la superficie perfectamente cada vez. Si la pantalla está limpia y
@@ -82,10 +82,12 @@ faqs:
       algún inconveniente, contáctanos por la mensajería interna y lo
       solucionaremos de inmediato.
 reviews:
-  promedio: 5
-  cantidad: 4
+  promedio: 4.8
+  cantidad: 30
   distribucion:
-    '5': 4
+    '3': 2
+    '4': 1
+    '5': 27
   comentarios:
     - estrellas: 5
       titulo: Excelente
@@ -93,11 +95,69 @@ reviews:
       fecha: '2026-10-16'
     - estrellas: 5
       titulo: Excelente
+      texto: Exelente el protector de pantalla para nintendo switch2.
+      fecha: '2026-11-18'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Ok.
+      fecha: '2026-02-24'
+    - estrellas: 5
+      titulo: Excelente
       texto: >-
-        Excelente producto, calce perfecto. Venía una quebrada me contacte con
-        el vendedor el cual fue muy amable y me envió otra al domicilio el mismo
-        día. Totalmente recomendado. Gracias.
-      fecha: '2026-10-29'
+        Biene con varios pañitos y de esos adhesivos que ayudan a sacar pelusas
+        que no salen con los paños, y también trae las 2 láminas especificadas.
+        Todo excelente 10/10.
+      fecha: '2026-09-24'
+    - estrellas: 4
+      titulo: Muy bueno
+      texto: Buena.
+      fecha: '2026-08-27'
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Buen producto, calza perfecto en la ns2.'
+      fecha: '2026-07-27'
+    - estrellas: 4
+      titulo: Muy bueno
+      texto: Fácil aplicación y además vienen 2.
+      fecha: '2026-07-22'
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Todo super, excelente calidad de la lámina.'
+      fecha: '2026-07-21'
+    - estrellas: 5
+      titulo: Excelente
+      texto: ''
+      fecha: '2026-05-04'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Buena relacion precio calidad.
+      fecha: '2026-04-01'
+    - estrellas: 5
+      titulo: Excelente
+      texto: >-
+        Es un protector de pantalla, protege tu pantalla del daño, funciona
+        bien, protege bien la pantalla.
+      fecha: '2026-01-07'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Cumple su función buena lamina.
+      fecha: '2025-12-19'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Excelente calidad.
+      fecha: '2025-11-11'
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Me sirvió, cumple sus expectativas.'
+      fecha: '2025-11-11'
+    - estrellas: 3
+      titulo: Bueno
+      texto: El producto funciona pero no cubre toda la pantalla.
+      fecha: '2025-07-26'
+    - estrellas: 2
+      titulo: Malo
+      texto: Instrucciones confusas. Los wet wipes secos.
+      fecha: '2026-02-01'
 ---
 
 Asegura el doble de protección para tu consola con nuestro Pack de 2 Láminas de Vidrio Templado Premium, diseñadas específicamente con corte láser 1:1 para la nueva Nintendo Switch 2. Este set es la inversión inteligente para el gamer precavido: obtienes una barrera de seguridad indispensable contra golpes y caídas, y la tranquilidad absoluta de tener un repuesto siempre a mano.

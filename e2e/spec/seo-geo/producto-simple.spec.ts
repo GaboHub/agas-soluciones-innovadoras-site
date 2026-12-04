@@ -23,7 +23,7 @@ test.describe('[seo-geo] Producto simple', () => {
         url: ficha.permalink,
         price: ficha.precioReferencial,
         priceCurrency: 'CLP',
-        availability: 'https://schema.org/InStock',
+        availability: ficha.agotado ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
         seller: { '@id': 'https://agassoluciones.cl/#organizacion' },
       });
       const conResenas = (ficha.reviews?.cantidad ?? 0) > 0;

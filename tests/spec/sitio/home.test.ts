@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('astro:content', () => ({ getCollection: async () => [] }));
+const coleccion = vi.hoisted(() => ({ fichas: [] as unknown[] }));
 
-const { ordenarPorResenas } = await import('../../../src/lib/productos');
+vi.mock('astro:content', () => ({ getCollection: async () => coleccion.fichas }));
+
+const { getProductosDestacados, ordenarPorResenas } = await import('../../../src/lib/productos');
 
 const ficha = (slug: string, cantidad: number, promedio: number) => ({ data: { slug, reviews: { cantidad, promedio } } });
 const slugs = (fichas: { data: { slug: string } }[]) => fichas.map((entrada) => entrada.data.slug);
@@ -17,6 +19,16 @@ describe('[sitio] Home', () => {
   it('Más reseñadas descarta las fichas sin reseñas', () => {
     const entrada = [{ data: { slug: 'x', reviews: null } }, { data: { slug: 'y' } }, ficha('z', 0, 0), ficha('w', 1, 4)];
     expect(slugs(ordenarPorResenas(entrada, 4))).toEqual(['w']);
+  });
+
+  it('Agotada fuera de las más reseñadas', async () => {
+    const con = (slug: string, cantidad: number, agotado?: true) => ({
+      data: { slug, categoria: 'otros', reviews: { cantidad, promedio: 4.5 }, ...(agotado && { agotado }) },
+    });
+    coleccion.fichas = [con('a', 5), con('b', 40, true), con('c', 30), con('d', 20), con('e', 10), con('f', 2)];
+    expect(slugs(await getProductosDestacados())).toEqual(['c', 'd', 'e', 'a']);
+    coleccion.fichas = [con('a', 5), con('b', 40), con('c', 30), con('d', 20), con('e', 10), con('f', 2)];
+    expect(slugs(await getProductosDestacados())).toEqual(['b', 'c', 'd', 'e']);
   });
 
   it('Empate en cantidad de reseñas', () => {

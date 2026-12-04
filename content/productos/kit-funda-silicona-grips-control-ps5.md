@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM
 condicion: new
 precioReferencial: 8590
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Renueva y blinda tu mando DualSense con nuestro Kit de Protección y
   Personalización diseñado exclusivamente para PlayStation 5.  Este set completo
@@ -15,12 +15,12 @@ resumen: >-
   en silicona de alta calidad que absorbe impactos, previene rayones y protege
   contra el polvo y el sudor de las manos.
 imagenes:
-  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/01.webp
-  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/02.webp
-  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/03.webp
-  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/04.webp
-  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/05.webp
-  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/06.webp
+  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/01.webp
+  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/02.webp
+  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/03.webp
+  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/04.webp
+  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/05.webp
+  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/06.webp
   - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-gris/01.webp
   - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-gris/02.webp
   - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-gris/03.webp
@@ -39,12 +39,12 @@ imagenes:
   - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-azul/04.webp
   - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-azul/05.webp
   - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-azul/06.webp
-  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/01.webp
-  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/02.webp
-  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/03.webp
-  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/04.webp
-  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/05.webp
-  - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/06.webp
+  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/01.webp
+  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/02.webp
+  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/03.webp
+  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/04.webp
+  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/05.webp
+  - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/06.webp
   - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-rojo/01.webp
   - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-rojo/02.webp
   - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-rojo/03.webp
@@ -813,11 +813,16 @@ faqs:
       No, la publicación es únicamente por los accesorios de protección (funda y
       grips); el control no está incluido.
 reviews:
-  promedio: 5
-  cantidad: 14
+  promedio: 4.9
+  cantidad: 20
   distribucion:
-    '5': 14
+    '3': 1
+    '5': 19
   comentarios:
+    - estrellas: 5
+      titulo: Excelente
+      texto: Cumple.
+      fecha: '2026-11-11'
     - estrellas: 5
       titulo: Excelente
       texto: ''
@@ -828,14 +833,20 @@ reviews:
       fecha: '2026-02-13'
     - estrellas: 5
       titulo: Excelente
-      texto: Cumple.
-      fecha: '2026-11-11'
+      texto: Funciona bien.
+      fecha: '2026-12-02'
     - estrellas: 5
       titulo: Excelente
       texto: >-
         La mejor adquisición para proteger los controles con estilo y seguridad.
         Quedan a la perfección. Se ve de bueno materiales.
       fecha: '2026-04-22'
+    - estrellas: 5
+      titulo: Excelente
+      texto: >-
+        Buena calidad, hay que colocarlo con cuidado y paciencia pero una vez
+        puesto queda bien ajustado.
+      fecha: '2026-12-02'
     - estrellas: 5
       titulo: Excelente
       texto: >-
@@ -848,6 +859,14 @@ reviews:
         La funda queda perfecta con el control de ps5. Los grips me ayudaron a
         evitar que se despegara el grip original del control.
       fecha: '2026-05-11'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Excelente producto.
+      fecha: '2026-11-29'
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Excelente cumple con las descripciones, llego a tiempo.'
+      fecha: '2026-11-27'
     - estrellas: 5
       titulo: Excelente
       texto: Muy buen producto… bien comodo al manipular el joystick.
@@ -869,23 +888,17 @@ reviews:
       texto: Cumple con su función.
       fecha: '2026-03-03'
 variantes:
-  - nombre: Camo Urbano / Blanco
+  - nombre: rojo camo / Blanco
     atributo: Color / Nombre del diseño
     link: >-
-      https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=195619680457
+      https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=195612953557
     imagenes:
-      - >-
-        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/01.webp
-      - >-
-        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/02.webp
-      - >-
-        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/03.webp
-      - >-
-        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/04.webp
-      - >-
-        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/05.webp
-      - >-
-        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/06.webp
+      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/01.webp
+      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/02.webp
+      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/03.webp
+      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/04.webp
+      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/05.webp
+      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/06.webp
   - nombre: Camo Urbano / Gris
     atributo: Color / Nombre del diseño
     link: >-
@@ -919,17 +932,23 @@ variantes:
       - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-azul/04.webp
       - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-azul/05.webp
       - productos/kit-funda-silicona-grips-control-ps5/camo-urbano-azul/06.webp
-  - nombre: rojo camo / Blanco
+  - nombre: Camo Urbano / Blanco
     atributo: Color / Nombre del diseño
     link: >-
-      https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=195612953557
+      https://articulo.mercadolibre.cl/MLC-3516221982-kit-funda-control-ps5-silicona-4-grips-analogos-_JM?variation=195619680457
     imagenes:
-      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/01.webp
-      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/02.webp
-      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/03.webp
-      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/04.webp
-      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/05.webp
-      - productos/kit-funda-silicona-grips-control-ps5/rojo-camo-blanco/06.webp
+      - >-
+        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/01.webp
+      - >-
+        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/02.webp
+      - >-
+        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/03.webp
+      - >-
+        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/04.webp
+      - >-
+        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/05.webp
+      - >-
+        productos/kit-funda-silicona-grips-control-ps5/camo-urbano-blanco/06.webp
   - nombre: Camo Urbano / Rojo
     atributo: Color / Nombre del diseño
     link: >-

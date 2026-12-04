@@ -50,6 +50,22 @@ describe('[catalogo] Limpieza de la descripción', () => {
     ]);
   });
 
+  it('Pregunta compuesta', () => {
+    const enLinea = extraerCuerpoYFaqs(
+      'Texto.\n\nPreguntas frecuentes: ¿Viene en caja? ¿Incluye la consola? Sí, en caja; no incluye la consola.',
+    );
+    expect(enLinea.faqs).toEqual([
+      { pregunta: '¿Viene en caja? ¿Incluye la consola?', respuesta: 'Sí, en caja; no incluye la consola.' },
+    ]);
+    const enLineas = extraerCuerpoYFaqs(
+      'Texto.\n\nPreguntas frecuentes:\n¿Viene en caja?\n¿Incluye la consola?\nSí, en caja; no incluye la consola.\n¿Sirve para OLED?\nNo.',
+    );
+    expect(enLineas.faqs).toEqual([
+      { pregunta: '¿Viene en caja? ¿Incluye la consola?', respuesta: 'Sí, en caja; no incluye la consola.' },
+      { pregunta: '¿Sirve para OLED?', respuesta: 'No.' },
+    ]);
+  });
+
   it('Frase de contenido del kit', () => {
     const { incluye } = extraerCaracteristicasEIncluye('El kit incluye 2 fundas, 4 grips y 1 estuche.');
     expect(incluye).toEqual(['2 fundas', '4 grips', '1 estuche']);

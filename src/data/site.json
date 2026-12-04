@@ -8,6 +8,7 @@
   "ubicacion": "Santiago, Región Metropolitana",
   "cobertura": "Despacho a todo Chile vía Mercado Envíos",
   "envio": "Despacho el mismo día vía Mercado Envíos",
+  "avisoAgotado": "Agotado por ahora",
   "direccion": {
     "localidad": "Santiago",
     "region": "Región Metropolitana",
@@ -49,6 +50,7 @@
       "resumen": "Láminas, carcasas, estuches y kits para Nintendo Switch, Switch OLED y Switch 2.",
       "productos": [
         "lamina-vidrio-nintendo-switch",
+        "pack-2-laminas-vidrio-nintendo-switch",
         "kit-estuche-vidrio-nintendo-switch",
         "lamina-vidrio-switch-oled",
         "pack-2-laminas-vidrio-switch-oled",
@@ -61,6 +63,7 @@
         "estuche-rigido-poliester-vidrio-switch-2",
         "kit-5en1-nintendo-switch-2",
         "kit-5en1-estuche-rigido-grip-ergonomico-switch-2",
+        "kit-grip-case-ergonomico-lamina-vidrio-switch-2",
         "estuche-goma-rigido-switch-2",
         "kit-estuche-eva-switch-2",
         "carcasa-acrilica-nintendo-switch-2",

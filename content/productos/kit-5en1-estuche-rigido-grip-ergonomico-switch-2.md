@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-2450976937-kit-5en1-para-switch-2-estuche-rigido-grip-ergonomico-vidrio-negro-con-detalles-azul-y-rojo-_JM
 condicion: new
 precioReferencial: 40990
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Protege y mejora tu experiencia de juego desde el primer día con este completo
   Kit 5 en 1 diseñado exclusivamente para Nintendo Switch 2.  Este set reúne

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
-import { SLUG_MAP } from '../../scripts/generar-catalogo.mjs';
+import { SLUG_MAP, validarPrefijosSolapados } from '../../scripts/generar-catalogo.mjs';
 import site from '../../src/data/site.json';
 
 const productosDir = path.resolve(import.meta.dirname, '../../content/productos');
@@ -26,7 +26,6 @@ const entradas = SLUG_MAP as Entrada[];
 type Miembro = { link: string; atributos: { color: string } };
 const colorPorId = (miembros: Miembro[]) =>
   Object.fromEntries(miembros.map((miembro) => [`MLC${miembro.link.match(/\/MLC-(\d+)-/)?.[1]}`, miembro.atributos.color]));
-const SLUG_CONSERVADO = 'pack-2-laminas-vidrio-nintendo-switch';
 
 describe('SLUG_MAP real', () => {
   it('slugs y prefijos son únicos', () => {
@@ -34,15 +33,21 @@ describe('SLUG_MAP real', () => {
     expect(new Set(SLUG_MAP.map((entrada: { prefijo: string }) => entrada.prefijo)).size).toBe(SLUG_MAP.length);
   });
 
-  it('cada ficha declarada en site.json sale de una entrada y la única entrada sin ficha es la conservada para su slug', () => {
+  it('ningún prefijo del SLUG_MAP real es prefijo de otro', () => {
+    expect(SLUG_MAP).toHaveLength(35);
+    expect(() => validarPrefijosSolapados(SLUG_MAP)).not.toThrow();
+    const solapado = [...SLUG_MAP, { prefijo: SLUG_MAP[0].prefijo.slice(0, -1), slug: 'x', titulo: 'x' }];
+    expect(() => validarPrefijosSolapados(solapado)).toThrow(SLUG_MAP[0].prefijo);
+  });
+
+  it('cada ficha declarada en site.json sale de una entrada y cada entrada tiene su ficha', () => {
     const slugs = SLUG_MAP.map((entrada: { slug: string }) => entrada.slug);
     expect(slugsDeclarados.filter((slug) => !slugs.includes(slug))).toEqual([]);
-    expect(slugs.filter((slug: string) => !fichas.has(slug))).toEqual([SLUG_CONSERVADO]);
+    expect(slugs.filter((slug: string) => !fichas.has(slug))).toEqual([]);
   });
 
   it('el título de cada ficha es el de su entrada', () => {
     for (const entrada of entradas) {
-      if (entrada.slug === SLUG_CONSERVADO) continue;
       expect(fichas.get(entrada.slug)?.titulo, entrada.slug).toBe(entrada.titulo);
     }
   });
@@ -66,6 +71,19 @@ describe('SLUG_MAP real', () => {
     const ficha = fichas.get('kit-5en1-estuche-rigido-grip-ergonomico-switch-2');
     expect(ficha?.tipo).toBe('familia');
     expect(colorPorId(ficha?.miembros)).toEqual({ MLC2450976939: 'Negro', MLC2450976937: 'Negro con detalles azul y rojo' });
+  });
+
+  it('el kit grip case con lámina lleva el color de cada miembro y sigue al kit 5en1 en SLUG_MAP', () => {
+    const slugs = entradas.map((entrada) => entrada.slug);
+    expect(slugs.indexOf('kit-grip-case-ergonomico-lamina-vidrio-switch-2')).toBe(
+      slugs.indexOf('kit-5en1-estuche-rigido-grip-ergonomico-switch-2') + 1,
+    );
+    const entrada = entradas.find((candidata) => candidata.slug === 'kit-grip-case-ergonomico-lamina-vidrio-switch-2');
+    expect(entrada?.titulo).toBe('Kit Grip Case Ergonómico + Lámina Vidrio Switch 2');
+    expect(entrada?.coloresMiembros).toEqual({ MLC2456622471: 'Negro', MLC2456622469: 'Negro con detalles azul y rojo' });
+    const ficha = fichas.get('kit-grip-case-ergonomico-lamina-vidrio-switch-2');
+    expect(ficha?.tipo).toBe('familia');
+    expect(colorPorId(ficha?.miembros)).toEqual({ MLC2456622471: 'Negro', MLC2456622469: 'Negro con detalles azul y rojo' });
   });
 
   it('el kit 4en1 agrupa por carcasa y grips con las etiquetas de la entrada', () => {

@@ -9,6 +9,7 @@ export interface FichaLlms {
   precioReferencial: number;
   fechaPrecio: string;
   permalink: string;
+  agotado?: boolean;
 }
 
 export interface GuiaLlms {
@@ -49,7 +50,7 @@ export function construirLlmsTxt({ site, categorias, fichas, guias, promociones,
       const ficha = fichas.find((candidata) => candidata.slug === slug);
       if (!ficha) continue;
       lineas.push(
-        `- [${ficha.titulo}](${base}/productos/${ficha.slug}/): precio referencial ${formatearPrecioCLP(ficha.precioReferencial)} al ${formatearFecha(ficha.fechaPrecio)}; en Mercado Libre: ${ficha.permalink}`,
+        `- [${ficha.titulo}](${base}/productos/${ficha.slug}/): precio referencial ${formatearPrecioCLP(ficha.precioReferencial)} al ${formatearFecha(ficha.fechaPrecio)}; en Mercado Libre: ${ficha.permalink}${ficha.agotado ? '; agotado por ahora' : ''}`,
       );
     }
     lineas.push('');

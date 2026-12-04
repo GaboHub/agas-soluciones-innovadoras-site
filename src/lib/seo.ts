@@ -26,7 +26,7 @@ export interface OfferJsonLd {
   url: string;
   price: number;
   priceCurrency: 'CLP';
-  availability: 'https://schema.org/InStock';
+  availability: 'https://schema.org/InStock' | 'https://schema.org/OutOfStock';
   itemCondition: string;
   seller: { '@id': string };
 }
@@ -145,6 +145,7 @@ export interface ProductoSeo {
   permalink: string;
   precioReferencial: number;
   condicion: Condicion;
+  agotado?: boolean;
   reviews?: {
     promedio: number;
     cantidad: number;
@@ -197,13 +198,23 @@ export function buildOrganization(logoAbsoluteUrl: string): OrganizationJsonLd {
   };
 }
 
-export function buildOffer({ url, precio, condicion }: { url: string; precio: number; condicion: Condicion }): OfferJsonLd {
+export function buildOffer({
+  url,
+  precio,
+  condicion,
+  agotado,
+}: {
+  url: string;
+  precio: number;
+  condicion: Condicion;
+  agotado?: boolean;
+}): OfferJsonLd {
   return {
     '@type': 'Offer',
     url,
     price: precio,
     priceCurrency: 'CLP',
-    availability: 'https://schema.org/InStock',
+    availability: agotado ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
     itemCondition: CONDICION_SCHEMA[condicion],
     seller: { '@id': ORGANIZATION_ID },
   };
@@ -224,7 +235,12 @@ export function buildProduct(producto: ProductoSeo, imageUrls: string[]): Produc
     description: producto.resumen,
     image: imageUrls,
     brand: marca(),
-    offers: buildOffer({ url: producto.permalink, precio: producto.precioReferencial, condicion: producto.condicion }),
+    offers: buildOffer({
+      url: producto.permalink,
+      precio: producto.precioReferencial,
+      condicion: producto.condicion,
+      agotado: producto.agotado,
+    }),
   };
   const aggregateRating = calificacion(producto.reviews);
   if (aggregateRating) base.aggregateRating = aggregateRating;
@@ -244,7 +260,7 @@ export function buildProductGroup(
     const variante: VarianteJsonLd = {
       '@type': 'Product',
       name: `${producto.titulo} (${agrupada ? `${grupo}, ${opcion.nombre}` : opcion.nombre})`,
-      offers: buildOffer({ url: opcion.link, precio: opcion.precio, condicion: producto.condicion }),
+      offers: buildOffer({ url: opcion.link, precio: opcion.precio, condicion: producto.condicion, agotado: producto.agotado }),
     };
     if (opcion.imagen) variante.image = opcion.imagen;
     for (const eje of ejesDeclarados) variante[PROPIEDAD_DE_EJE[eje]] = opcion.ejes[eje];

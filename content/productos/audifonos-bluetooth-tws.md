@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-4248593004-audifonos-bluetooth-tws-ultrapods-pro-inalambricos-azul-_JM
 condicion: new
 precioReferencial: 7990
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Disfruta de una experiencia de audio inalámbrico con los Audífonos Ultra Pod
   Pro Bluetooth, diseñados para brindarte comodidad y practicidad en tu día a
@@ -86,6 +86,16 @@ faqs:
     respuesta: >-
       No es necesario, puedes utilizar el cable USB Tipo-C incluido en la caja o
       cualquier otro cable USB Tipo-C compatible que tengas en casa.
+reviews:
+  promedio: 4
+  cantidad: 1
+  distribucion:
+    '4': 1
+  comentarios:
+    - estrellas: 4
+      titulo: Muy bueno
+      texto: 'Sonido: normal. Aislamiento: normal. Buena relación calidad precio.'
+      fecha: '2026-12-03'
 miembros:
   - titulo: Audifonos Bluetooth Tws Ultrapods Pro Inalambricos Azul
     link: >-

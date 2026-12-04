@@ -4,10 +4,10 @@ slug: audifonos-bluetooth-open-ear
 categoria: audio
 tipo: familia
 permalink: >-
-  https://articulo.mercadolibre.cl/MLC-4421859964-audifonos-bluetooth-inalambricos-open-ear-clip-on-tws-violeta-_JM
+  https://articulo.mercadolibre.cl/MLC-4421809574-audifonos-bluetooth-inalambricos-open-ear-clip-on-tws-amarillo-_JM
 condicion: new
 precioReferencial: 15990
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Los audífonos Bluetooth Open Ear tipo Clip-on (Ear Cuff) ofrecen una
   experiencia de sonido cómoda, ergonómica y segura, permitiendo disfrutar de tu
@@ -16,12 +16,12 @@ resumen: >-
   generar presión, convirtiéndolos en la opción ideal para el uso diario,
   trabajo o actividad física.
 imagenes:
-  - productos/audifonos-bluetooth-open-ear/MLC4421859964/01.webp
-  - productos/audifonos-bluetooth-open-ear/MLC4421859964/02.webp
-  - productos/audifonos-bluetooth-open-ear/MLC4421859964/03.webp
-  - productos/audifonos-bluetooth-open-ear/MLC4421859964/04.webp
-  - productos/audifonos-bluetooth-open-ear/MLC4421859964/05.webp
-  - productos/audifonos-bluetooth-open-ear/MLC4421859964/06.webp
+  - productos/audifonos-bluetooth-open-ear/MLC4421809574/01.webp
+  - productos/audifonos-bluetooth-open-ear/MLC4421809574/02.webp
+  - productos/audifonos-bluetooth-open-ear/MLC4421809574/03.webp
+  - productos/audifonos-bluetooth-open-ear/MLC4421809574/04.webp
+  - productos/audifonos-bluetooth-open-ear/MLC4421809574/05.webp
+  - productos/audifonos-bluetooth-open-ear/MLC4421809574/06.webp
 caracteristicas:
   - >-
     Diseño Open Ear tipo Clip-on / Ear Cuff: Se ajusta suavemente alrededor de
@@ -92,19 +92,6 @@ reviews:
     '5': 1
   comentarios: []
 miembros:
-  - titulo: Audifonos Bluetooth Inalambricos Open Ear Clip On Tws Violeta
-    link: >-
-      https://articulo.mercadolibre.cl/MLC-4421859964-audifonos-bluetooth-inalambricos-open-ear-clip-on-tws-violeta-_JM
-    precio: 15990
-    imagenes:
-      - productos/audifonos-bluetooth-open-ear/MLC4421859964/01.webp
-      - productos/audifonos-bluetooth-open-ear/MLC4421859964/02.webp
-      - productos/audifonos-bluetooth-open-ear/MLC4421859964/03.webp
-      - productos/audifonos-bluetooth-open-ear/MLC4421859964/04.webp
-      - productos/audifonos-bluetooth-open-ear/MLC4421859964/05.webp
-      - productos/audifonos-bluetooth-open-ear/MLC4421859964/06.webp
-    atributos:
-      color: Violeta
   - titulo: Audifonos Bluetooth Inalambricos Open Ear Clip On Tws Amarillo
     link: >-
       https://articulo.mercadolibre.cl/MLC-4421809574-audifonos-bluetooth-inalambricos-open-ear-clip-on-tws-amarillo-_JM

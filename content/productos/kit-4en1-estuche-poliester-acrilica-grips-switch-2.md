@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-2450970903-kit-4en1-para-switch-2-estuche-lamina-vidrio-acrilico-grips-acrilico-negro-y-grips-rojos-_JM
 condicion: new
 precioReferencial: 32290
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Protege y equipa tu nueva consola Nintendo Switch 2 desde el primer día con
   nuestro kit de protección integral 4 en 1.  Este pack incluye un resistente

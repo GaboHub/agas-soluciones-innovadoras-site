@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-2418596229-cable-carga-rapida-usb-tipo-a-a-tipo-c-6a-datos-reforzado-1m-negro-_JM
 condicion: new
 precioReferencial: 6490
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Optimiza la carga y conexión de tus dispositivos con el cable cargador y de
   transferencia de datos Bulud S38 USB-A a USB-C de 1 metro y hasta 6A de

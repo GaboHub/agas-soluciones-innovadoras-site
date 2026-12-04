@@ -6,8 +6,9 @@ tipo: simple
 permalink: >-
   https://articulo.mercadolibre.cl/MLC-1801369167-estuche-goma-negro-rigido-para-nintendo-switch-2-negro-_JM
 condicion: new
+agotado: true
 precioReferencial: 14590
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Este estuche rígido para Nintendo Switch 2 ofrece una protección superior y un
   transporte seguro para tu consola en viajes, uso diario o guardado en casa. 

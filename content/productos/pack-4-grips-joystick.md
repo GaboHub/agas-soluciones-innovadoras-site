@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3464125204-pack-4-grips-goma-joystick-mando-compatible-con-ps5-ps4-xbox-_JM
 condicion: new
 precioReferencial: 4590
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Mejora tu precisión y comodidad al jugar con este Set de 4 Grips Universales,
   diseñados específicamente para adaptarse a los mandos de PS5, PS4 y Xbox. 
@@ -108,13 +108,13 @@ faqs:
       o rota, devolviéndoles la comodidad y el agarre sin necesidad de desarmar
       el control.
 reviews:
-  promedio: 4.3
-  cantidad: 19
+  promedio: 4.4
+  cantidad: 20
   distribucion:
     '1': 2
     '3': 2
     '4': 1
-    '5': 14
+    '5': 15
   comentarios:
     - estrellas: 5
       titulo: Excelente

@@ -1,11 +1,11 @@
 {
   "mercadolibre": {
     "nivel": "5_green",
-    "transacciones": 807,
+    "transacciones": 975,
     "url": "https://www.mercadolibre.cl/pagina/agas_soluciones_innovadoras"
   },
-  "promedioGeneral": 4.66,
-  "totalReviews": 67,
+  "promedioGeneral": 4.7,
+  "totalReviews": 80,
   "destacadas": [
     {
       "productoSlug": "kit-funda-acrilica-grips-control-ps5",
@@ -40,6 +40,14 @@
       "fecha": "2026-02-14"
     },
     {
+      "productoSlug": "audifonos-bluetooth-tws",
+      "productoTitulo": "Audífonos Bluetooth TWS Ultrapods Pro",
+      "estrellas": 4,
+      "titulo": "Muy bueno",
+      "texto": "Sonido: normal. Aislamiento: normal. Buena relación calidad precio.",
+      "fecha": "2026-12-03"
+    },
+    {
       "productoSlug": "estuche-rigido-vidrio-switch-2",
       "productoTitulo": "Estuche Rígido Switch 2 + Lámina Vidrio Negro",
       "estrellas": 5,
@@ -48,28 +56,20 @@
       "fecha": "2026-06-05"
     },
     {
+      "productoSlug": "carcasa-acrilica-nintendo-switch-2",
+      "productoTitulo": "Carcasa Funda Acrílica Nintendo Switch 2",
+      "estrellas": 5,
+      "titulo": "Excelente",
+      "texto": "Excelente producto, cae super bien en el dock de la consola.",
+      "fecha": "2026-11-30"
+    },
+    {
       "productoSlug": "pack-4-grips-joystick",
       "productoTitulo": "Pack 4 Grips Goma Joystick PS5 / PS4 / Xbox",
       "estrellas": 5,
       "titulo": "Excelente",
       "texto": "Es bueno, yo lo utilice como templado de la goma original.",
       "fecha": "2026-10-06"
-    },
-    {
-      "productoSlug": "set-9en1-nintendo-switch-2",
-      "productoTitulo": "Set Switch 2 Estuche Mica Fundas Grips Carcasa (9 en 1)",
-      "estrellas": 5,
-      "titulo": "Excelente",
-      "texto": "Muy buen producto y completo.",
-      "fecha": "2026-11-16"
-    },
-    {
-      "productoSlug": "audifonos-usb-c-manos-libres",
-      "productoTitulo": "Audífonos Manos Libres Tipo C para Celular",
-      "estrellas": 5,
-      "titulo": "Excelente",
-      "texto": "Excelente.",
-      "fecha": "2026-11-09"
     }
   ]
 }

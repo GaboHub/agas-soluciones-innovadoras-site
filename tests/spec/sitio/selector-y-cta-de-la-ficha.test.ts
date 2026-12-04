@@ -33,6 +33,7 @@ const renderizar = (grupos: GrupoFicha[]) =>
       leyenda: 'Leyenda',
       resumen: 'Resumen',
       envio: 'Envío',
+      avisoAgotado: 'Agotado',
       textoCtaPrincipal: 'CTA principal de prueba',
       textoCtaSecundario: 'Tienda',
       linkCtaSecundario: 'https://www.mercadolibre.cl/tienda',

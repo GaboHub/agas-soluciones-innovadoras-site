@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-4585234684-carcasa-funda-acrilica-transparente-para-nintendo-switch-2-transparente-_JM
 condicion: new
 precioReferencial: 13990
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Protege y conserva el estado de tu consola Nintendo Switch 2 con esta carcasa
   funda rígida de acrílico de cuerpo completo.  Fabricada en material acrílico
@@ -81,6 +81,16 @@ faqs:
       El paquete incluye el set completo de 5 piezas acrílicas para cubrir tanto
       la pantalla central como ambos controles Joy-Con. No incluye la consola ni
       los controles.
+reviews:
+  promedio: 5
+  cantidad: 2
+  distribucion:
+    '5': 2
+  comentarios:
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Excelente producto, cae super bien en el dock de la consola.'
+      fecha: '2026-11-30'
 miembros:
   - titulo: Carcasa Funda Acrílica Transparente Para Nintendo Switch 2 Transparente
     link: >-

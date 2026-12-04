@@ -66,11 +66,26 @@ describe('consistencia site.json vs colección de productos', () => {
     }
   });
 
-  it('hay exactamente 33 productos, sin duplicados', () => {
-    expect(slugsDeContenido.length).toBe(33);
-    expect(new Set(slugsDeContenido).size).toBe(33);
-    expect(slugsDeclarados.length).toBe(33);
-    expect(new Set(slugsDeclarados).size).toBe(33);
+  it('hay exactamente 35 productos, sin duplicados', () => {
+    expect(slugsDeContenido.length).toBe(35);
+    expect(new Set(slugsDeContenido).size).toBe(35);
+    expect(slugsDeclarados.length).toBe(35);
+    expect(new Set(slugsDeclarados).size).toBe(35);
+  });
+
+  it('las fichas agotadas son exactamente las seis sin publicación activa', () => {
+    const agotadas = productos.filter(({ data }) => data.agotado === true).map(({ data }) => data.slug as string);
+    expect(agotadas.sort()).toEqual(
+      [
+        'estuche-goma-rigido-switch-2',
+        'estuche-rigido-vidrio-switch-2',
+        'kit-5en1-nintendo-switch-2',
+        'kit-estuche-eva-carcasa-acrilica-grips-switch-2',
+        'pack-2-laminas-vidrio-nintendo-switch',
+        'set-9en1-nintendo-switch-2',
+      ].sort(),
+    );
+    expect(productos.filter(({ data }) => 'agotado' in data && data.agotado !== true)).toEqual([]);
   });
 
   it('la categoría playstation-5 tiene exactamente 8 productos', () => {
@@ -79,11 +94,32 @@ describe('consistencia site.json vs colección de productos', () => {
     expect(playstation.productos).toContain('kit-funda-silicona-pixel-grips-control-ps5');
   });
 
-  it('la categoría nintendo-switch tiene exactamente 19 productos y ya no incluye el pack de 2 láminas Switch 1', () => {
+  it('la categoría nintendo-switch tiene sus 21 productos en orden e incluye el pack de 2 láminas Switch 1 agotado', () => {
     const nintendo = site.categorias.find((categoria: { slug: string }) => categoria.slug === 'nintendo-switch');
-    expect(nintendo.productos.length).toBe(19);
-    expect(nintendo.productos).not.toContain('pack-2-laminas-vidrio-nintendo-switch');
-    expect(slugsDeContenido).not.toContain('pack-2-laminas-vidrio-nintendo-switch');
+    expect(nintendo.productos).toEqual([
+      'lamina-vidrio-nintendo-switch',
+      'pack-2-laminas-vidrio-nintendo-switch',
+      'kit-estuche-vidrio-nintendo-switch',
+      'lamina-vidrio-switch-oled',
+      'pack-2-laminas-vidrio-switch-oled',
+      'kit-estuche-vidrio-switch-oled',
+      'lamina-vidrio-nintendo-switch-2',
+      'pack-2-laminas-vidrio-switch-2',
+      'pack-3-laminas-vidrio-switch-2',
+      'set-9en1-nintendo-switch-2',
+      'estuche-rigido-vidrio-switch-2',
+      'estuche-rigido-poliester-vidrio-switch-2',
+      'kit-5en1-nintendo-switch-2',
+      'kit-5en1-estuche-rigido-grip-ergonomico-switch-2',
+      'kit-grip-case-ergonomico-lamina-vidrio-switch-2',
+      'estuche-goma-rigido-switch-2',
+      'kit-estuche-eva-switch-2',
+      'carcasa-acrilica-nintendo-switch-2',
+      'kit-carcasa-acrilica-lamina-vidrio-switch-2',
+      'kit-estuche-eva-carcasa-acrilica-grips-switch-2',
+      'kit-4en1-estuche-poliester-acrilica-grips-switch-2',
+    ]);
+    expect(slugsDeContenido).toContain('pack-2-laminas-vidrio-nintendo-switch');
   });
 
   it('las fichas nuevas de Switch 2 van justo después de su ficha hermana', () => {
@@ -91,6 +127,7 @@ describe('consistencia site.json vs colección de productos', () => {
     const despuesDe = (hermana: string, nueva: string) => expect(nintendo.indexOf(nueva), nueva).toBe(nintendo.indexOf(hermana) + 1);
     despuesDe('estuche-rigido-vidrio-switch-2', 'estuche-rigido-poliester-vidrio-switch-2');
     despuesDe('kit-5en1-nintendo-switch-2', 'kit-5en1-estuche-rigido-grip-ergonomico-switch-2');
+    despuesDe('kit-5en1-estuche-rigido-grip-ergonomico-switch-2', 'kit-grip-case-ergonomico-lamina-vidrio-switch-2');
     despuesDe('kit-estuche-eva-carcasa-acrilica-grips-switch-2', 'kit-4en1-estuche-poliester-acrilica-grips-switch-2');
   });
 
@@ -193,8 +230,8 @@ describe('barrido agas-context.nuevo: filtro de estado y familias remapeadas', (
       'Negro',
     ]);
     expect(producto?.data.reviews).toBeDefined();
-    expect(producto?.data.reviews.cantidad).toBe(3);
-    expect(producto?.data.reviews.promedio).toBe(4.7);
+    expect(producto?.data.reviews.cantidad).toBe(4);
+    expect(producto?.data.reviews.promedio).toBe(4.8);
     const comentarios = producto?.data.reviews.comentarios as Array<{ fecha: string; texto: string }>;
     expect(new Set(comentarios.map((c) => c.fecha + c.texto)).size).toBe(comentarios.length);
   });
@@ -212,15 +249,12 @@ describe('barrido agas-context.nuevo: filtro de estado y familias remapeadas', (
     expect(producto?.data.reviews.promedio).toBe(4);
   });
 
-  it('audifonos-bluetooth-open-ear es familia con 2 miembros Violeta/Amarillo, sin el negro pausado', () => {
+  it('audifonos-bluetooth-open-ear es familia con el miembro Amarillo, sin el negro ni el violeta pausados', () => {
     const producto = productos.find(({ data }) => data.slug === 'audifonos-bluetooth-open-ear');
     expect(producto).toBeDefined();
     expect(producto?.data.tipo).toBe('familia');
-    expect(producto?.data.miembros).toHaveLength(2);
-    expect(producto?.data.miembros.map((miembro: { atributos: { color: string } }) => miembro.atributos.color).sort()).toEqual([
-      'Amarillo',
-      'Violeta',
-    ]);
+    expect(producto?.data.agotado).toBeUndefined();
+    expect(producto?.data.miembros.map((miembro: { atributos: { color: string } }) => miembro.atributos.color)).toEqual(['Amarillo']);
   });
 });
 

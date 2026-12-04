@@ -57,11 +57,32 @@ describe('getCuponesPublicables', () => {
     expect(getCuponesPublicables('2099-12-31')).toEqual([]);
   });
 
-  it('el archivo curado no tiene cupones', () => {
-    expect(promociones.cupones).toEqual([]);
-    expect(promociones.cupones.map((cupon) => cupon.id)).not.toContain('nuevos-seguidores');
-    expect(promociones.cupones.map((cupon) => cupon.id)).not.toContain('seguidores');
-    expect(getCuponesPublicables('2026-11-26')).toEqual([]);
+  it('el archivo curado trae los dos cupones de seguidores, con su ventana y su texto', () => {
+    expect(promociones.cupones).toEqual([
+      {
+        id: 'nuevos-seguidores',
+        nombre: 'Cupón nuevo seguidor',
+        porcentaje: 5,
+        condicion: 'Sigue nuestra tienda en Mercado Libre por primera vez y recibe un 5% de descuento para tu primera compra.',
+        desde: '2026-11-27',
+        hasta: '2026-12-26',
+      },
+      {
+        id: 'seguidores',
+        nombre: 'Cupón seguidores',
+        porcentaje: 5,
+        condicion: 'Si ya sigues nuestra tienda en Mercado Libre, tienes un 5% de descuento disponible para usar en tu próxima compra.',
+        desde: '2026-11-27',
+        hasta: '2026-12-26',
+      },
+    ]);
+  });
+
+  it('los cupones curados son próximos el 2026-11-26, vigentes del 2026-11-27 al 2026-12-26 y desaparecen el 2026-12-27', () => {
+    expect(getCuponesPublicables('2026-11-26').map((item) => item.estado)).toEqual(['proxima', 'proxima']);
+    expect(getCuponesPublicables('2026-11-27').map((item) => item.estado)).toEqual(['vigente', 'vigente']);
+    expect(getCuponesPublicables('2026-12-26').map((item) => item.estado)).toEqual(['vigente', 'vigente']);
+    expect(getCuponesPublicables('2026-12-27')).toEqual([]);
   });
 
   it('publica los cupones del archivo con su estado', async () => {
@@ -77,7 +98,7 @@ describe('getCuponesPublicables', () => {
 });
 
 describe('campañas curadas', () => {
-  it('son las tres del período, con su ventana y su texto', () => {
+  it('son las dos del período, con su ventana y su texto', () => {
     expect(promociones.campanas).toEqual([
       {
         id: 'oferta-noviembre-diciembre',
@@ -85,13 +106,6 @@ describe('campañas curadas', () => {
         descripcion: 'Descuentos activos en nuestro catálogo de Mercado Libre durante el período.',
         desde: '2026-11-14',
         hasta: '2026-12-13',
-      },
-      {
-        id: 'black-friday-2026',
-        nombre: 'Black Friday',
-        descripcion: 'Descuentos de Black Friday por tiempo limitado en nuestro catálogo de Mercado Libre.',
-        desde: '2026-11-26',
-        hasta: '2026-12-03',
       },
       {
         id: 'navidad-2026',
@@ -116,15 +130,20 @@ describe('getCampanasPublicables', () => {
 
   it('las vigentes van antes que las próximas y respeta el orden por desde', () => {
     const resultado = getCampanasPublicables('2026-11-20');
-    expect(resultado.map((item) => item.id)).toEqual(['oferta-noviembre-diciembre', 'black-friday-2026', 'navidad-2026']);
-    expect(resultado.map((item) => item.estado)).toEqual(['vigente', 'proxima', 'proxima']);
+    expect(resultado.map((item) => item.id)).toEqual(['oferta-noviembre-diciembre', 'navidad-2026']);
+    expect(resultado.map((item) => item.estado)).toEqual(['vigente', 'proxima']);
   });
 
-  it('black-friday-2026 pasa a vigente el 2026-11-26 y desaparece el 2026-12-04', () => {
-    expect(getCampanasPublicables('2026-11-25').find((item) => item.id === 'black-friday-2026')?.estado).toBe('proxima');
-    expect(getCampanasPublicables('2026-11-26').find((item) => item.id === 'black-friday-2026')?.estado).toBe('vigente');
-    expect(getCampanasPublicables('2026-12-03').find((item) => item.id === 'black-friday-2026')?.estado).toBe('vigente');
-    expect(getCampanasPublicables('2026-12-04').map((item) => item.id)).not.toContain('black-friday-2026');
+  it('navidad-2026 es próxima el 2026-12-03, vigente del 2026-12-04 al 2026-12-25 y desaparece el 2026-12-26', () => {
+    expect(getCampanasPublicables('2026-12-03').find((item) => item.id === 'navidad-2026')?.estado).toBe('proxima');
+    expect(getCampanasPublicables('2026-12-04').find((item) => item.id === 'navidad-2026')?.estado).toBe('vigente');
+    expect(getCampanasPublicables('2026-12-25').find((item) => item.id === 'navidad-2026')?.estado).toBe('vigente');
+    expect(getCampanasPublicables('2026-12-26').map((item) => item.id)).not.toContain('navidad-2026');
+  });
+
+  it('black-friday-2026 ya no se publica en ninguna fecha', () => {
+    expect(promociones.campanas.map((item) => item.id)).not.toContain('black-friday-2026');
+    expect(getCampanasPublicables('2026-11-30').map((item) => item.id)).toEqual(['oferta-noviembre-diciembre', 'navidad-2026']);
   });
 
   it('oferta-noviembre-diciembre es próxima el 2026-11-13 y vigente el 2026-11-14', () => {
@@ -142,8 +161,8 @@ describe('getCampanasPublicables', () => {
   it('ordena por desde ascendente dentro de cada grupo de estado', () => {
     const hoy = '2020-01-01';
     const resultado = getCampanasPublicables(hoy);
-    expect(resultado).toHaveLength(3);
-    expect(resultado.map((item) => item.desde)).toEqual(['2026-11-14', '2026-11-26', '2026-12-04']);
-    expect(resultado.map((item) => item.estado)).toEqual(['proxima', 'proxima', 'proxima']);
+    expect(resultado).toHaveLength(2);
+    expect(resultado.map((item) => item.desde)).toEqual(['2026-11-14', '2026-12-04']);
+    expect(resultado.map((item) => item.estado)).toEqual(['proxima', 'proxima']);
   });
 });

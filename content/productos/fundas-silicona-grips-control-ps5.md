@@ -4,10 +4,10 @@ slug: fundas-silicona-grips-control-ps5
 categoria: playstation-5
 tipo: familia
 permalink: >-
-  https://articulo.mercadolibre.cl/MLC-3885532976-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-negro-_JM
+  https://articulo.mercadolibre.cl/MLC-3885532318-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-amarillo-y-negro-amarillo-_JM
 condicion: new
 precioReferencial: 12490
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Protege y personaliza al máximo tu experiencia de juego con este exclusivo kit
   de protección para controles de PlayStation 5.  Fabricado en silicona de alta
@@ -15,11 +15,11 @@ resumen: >-
   color para los joysticks, diseñados para mejorar el agarre y evitar el
   desgaste diario.
 imagenes:
-  - productos/fundas-silicona-grips-control-ps5/MLC3885532976/01.webp
-  - productos/fundas-silicona-grips-control-ps5/MLC3885532976/02.webp
-  - productos/fundas-silicona-grips-control-ps5/MLC3885532976/03.webp
-  - productos/fundas-silicona-grips-control-ps5/MLC3885532976/04.webp
-  - productos/fundas-silicona-grips-control-ps5/MLC3885532976/05.webp
+  - productos/fundas-silicona-grips-control-ps5/MLC3885532318/01.webp
+  - productos/fundas-silicona-grips-control-ps5/MLC3885532318/02.webp
+  - productos/fundas-silicona-grips-control-ps5/MLC3885532318/03.webp
+  - productos/fundas-silicona-grips-control-ps5/MLC3885532318/04.webp
+  - productos/fundas-silicona-grips-control-ps5/MLC3885532318/05.webp
 caracteristicas:
   - >-
     Compatibilidad exclusiva: Moldeadas al 100% para ajustarse de manera
@@ -66,89 +66,6 @@ faqs:
       modelo exacto de tu base de carga de escritorio, podrías necesitar retirar
       la funda para que los conectores hagan contacto correctamente.
 grupos:
-  - diseno: Camo Urbano
-    colores:
-      - color: Negro
-        link: >-
-          https://articulo.mercadolibre.cl/MLC-3885532976-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-negro-_JM
-        imagenes:
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532976/01.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532976/02.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532976/03.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532976/04.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532976/05.webp
-      - color: Rojo
-        link: >-
-          https://articulo.mercadolibre.cl/MLC-3885532978-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-rojo-_JM
-        imagenes:
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532978/01.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532978/02.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532978/03.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532978/04.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532978/05.webp
-      - color: Amarillo
-        link: >-
-          https://articulo.mercadolibre.cl/MLC-3885532972-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-amarillo-_JM
-        imagenes:
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532972/01.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532972/02.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532972/03.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532972/04.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885532972/05.webp
-      - color: Azul
-        link: >-
-          https://articulo.mercadolibre.cl/MLC-3885520132-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-azul-_JM
-        imagenes:
-          - productos/fundas-silicona-grips-control-ps5/MLC3885520132/01.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885520132/02.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885520132/03.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885520132/04.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885520132/05.webp
-      - color: Gris
-        link: >-
-          https://articulo.mercadolibre.cl/MLC-3885507272-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-gris-_JM
-        imagenes:
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507272/01.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507272/02.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507272/03.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507272/04.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507272/05.webp
-      - color: Verde
-        link: >-
-          https://articulo.mercadolibre.cl/MLC-3885507270-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-verde-_JM
-        imagenes:
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507270/01.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507270/02.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507270/03.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507270/04.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507270/05.webp
-      - color: Morado
-        link: >-
-          https://articulo.mercadolibre.cl/MLC-3885507274-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-morado-_JM
-        imagenes:
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507274/01.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507274/02.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507274/03.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507274/04.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885507274/05.webp
-      - color: Blanco
-        link: >-
-          https://articulo.mercadolibre.cl/MLC-3885470800-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-blanco-_JM
-        imagenes:
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470800/01.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470800/02.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470800/03.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470800/04.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470800/05.webp
-      - color: Rosado
-        link: >-
-          https://articulo.mercadolibre.cl/MLC-3885470802-kit-2-fundas-silicona-disenos-4-grips-para-control-ps5-camo-urbano-rosado-_JM
-        imagenes:
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470802/01.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470802/02.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470802/03.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470802/04.webp
-          - productos/fundas-silicona-grips-control-ps5/MLC3885470802/05.webp
   - diseno: Amarillo Y Negro
     colores:
       - color: Amarillo

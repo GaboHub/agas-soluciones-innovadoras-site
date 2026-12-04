@@ -23,6 +23,8 @@ interface Props {
   leyenda: string;
   resumen: string;
   envio: string;
+  avisoAgotado: string;
+  agotado?: true;
   textoCtaPrincipal: string;
   textoCtaSecundario: string;
   linkCtaSecundario: string;
@@ -131,6 +133,8 @@ export default function FichaProducto({
   leyenda,
   resumen,
   envio,
+  avisoAgotado,
+  agotado,
   textoCtaPrincipal,
   textoCtaSecundario,
   linkCtaSecundario,
@@ -198,6 +202,15 @@ export default function FichaProducto({
           />
         )}
 
+        {agotado && (
+          <p
+            data-testid="aviso-agotado"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-destacado/15 px-4 py-1.5 font-texto text-sm font-bold text-tinta"
+          >
+            {avisoAgotado}
+          </p>
+        )}
+
         <div aria-live="polite">
           <p className="sr-only">{opcionActiva.nombre}</p>
           <p className="font-titulos text-3xl font-bold text-primario md:text-4xl">{opcionActiva.precioTexto}</p>
@@ -225,13 +238,15 @@ export default function FichaProducto({
           </a>
         </div>
 
-        <p
-          data-testid="badge-envio"
-          className="inline-flex w-fit items-center gap-2 rounded-full bg-destacado/15 px-4 py-1.5 font-texto text-sm font-bold text-tinta"
-        >
-          <Icono nombre="camion" className="h-4 w-4" />
-          {envio}
-        </p>
+        {!agotado && (
+          <p
+            data-testid="badge-envio"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-destacado/15 px-4 py-1.5 font-texto text-sm font-bold text-tinta"
+          >
+            <Icono nombre="camion" className="h-4 w-4" />
+            {envio}
+          </p>
+        )}
 
         <p className="font-texto text-base text-tinta/70">{resumen}</p>
       </div>

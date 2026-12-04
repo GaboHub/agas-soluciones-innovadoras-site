@@ -19,6 +19,7 @@ const productos = defineCollection({
     tipo: z.enum(['simple', 'variantes', 'familia']),
     permalink: z.string().url(),
     condicion: z.enum(['new', 'used', 'refurbished']),
+    agotado: z.literal(true).optional(),
     precioReferencial: z.number().int().positive(),
     fechaPrecio: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     resumen: z.string(),

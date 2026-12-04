@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-3535869068-lamina-protectora-vidrio-templado-para-nintendo-switch-2-_JM
 condicion: new
 precioReferencial: 5990
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Protege la pantalla de tu nueva consola con nuestra lámina de vidrio templado
   Premium, diseñada específicamente con corte láser 1:1 para la Nintendo Switch
@@ -51,7 +51,7 @@ faqs:
       No, este vidrio está cortado con precisión milimétrica para la nueva
       pantalla de 7.9 pulgadas de la Switch 2. Las versiones anteriores tienen
       pantallas más pequeñas (7 y 6.2 pulgadas), por lo que no encajará.
-  - pregunta: ¿Quedan burbujas?
+  - pregunta: ¿Es difícil de instalar? ¿Quedan burbujas?
     respuesta: >-
       La instalación es muy sencilla. Gracias al kit de limpieza incluido,
       puedes preparar la superficie eliminando todo el polvo y grasa antes de
@@ -69,17 +69,13 @@ faqs:
       la mensajería de la compra y lo solucionaremos de inmediato.
 reviews:
   promedio: 4.8
-  cantidad: 106
+  cantidad: 114
   distribucion:
     '1': 2
     '3': 2
     '4': 8
-    '5': 94
+    '5': 102
   comentarios:
-    - estrellas: 5
-      titulo: Excelente
-      texto: Excelente producto.
-      fecha: '2026-10-24'
     - estrellas: 5
       titulo: Excelente
       texto: >-
@@ -87,6 +83,10 @@ reviews:
         toallas para limpiar la pantalla antes de, el glass muy bien protegido,
         fácil de poner y sobretodo calza perfecto así que recomendado 100%.
       fecha: '2026-10-16'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Excelente producto.
+      fecha: '2026-10-24'
     - estrellas: 5
       titulo: Excelente
       texto: Súper fácil de poner y muy buena calidad la recomiendo.
@@ -114,6 +114,20 @@ reviews:
       titulo: Excelente
       texto: Buen producto.
       fecha: '2026-07-30'
+    - estrellas: 5
+      titulo: Excelente
+      texto: Lo esperado.
+      fecha: '2026-12-04'
+    - estrellas: 5
+      titulo: Excelente
+      texto: >-
+        Se ajusta perfectamente, se ve de buena calidad, las huellas no se
+        marcan tan fácilmente de momento.
+      fecha: '2026-12-01'
+    - estrellas: 5
+      titulo: Excelente
+      texto: 'Los recibi pero lo puse mal, igual bueno.'
+      fecha: '2026-11-27'
     - estrellas: 5
       titulo: Excelente
       texto: >-

@@ -1,6 +1,23 @@
 {
   "aclaracion": "Los descuentos y cupones se aplican comprando directamente en nuestras publicaciones de Mercado Libre.",
-  "cupones": [],
+  "cupones": [
+    {
+      "id": "nuevos-seguidores",
+      "nombre": "Cupón nuevo seguidor",
+      "porcentaje": 5,
+      "condicion": "Sigue nuestra tienda en Mercado Libre por primera vez y recibe un 5% de descuento para tu primera compra.",
+      "desde": "2026-11-27",
+      "hasta": "2026-12-26"
+    },
+    {
+      "id": "seguidores",
+      "nombre": "Cupón seguidores",
+      "porcentaje": 5,
+      "condicion": "Si ya sigues nuestra tienda en Mercado Libre, tienes un 5% de descuento disponible para usar en tu próxima compra.",
+      "desde": "2026-11-27",
+      "hasta": "2026-12-26"
+    }
+  ],
   "campanas": [
     {
       "id": "oferta-noviembre-diciembre",
@@ -8,13 +25,6 @@
       "descripcion": "Descuentos activos en nuestro catálogo de Mercado Libre durante el período.",
       "desde": "2026-11-14",
       "hasta": "2026-12-13"
-    },
-    {
-      "id": "black-friday-2026",
-      "nombre": "Black Friday",
-      "descripcion": "Descuentos de Black Friday por tiempo limitado en nuestro catálogo de Mercado Libre.",
-      "desde": "2026-11-26",
-      "hasta": "2026-12-03"
     },
     {
       "id": "navidad-2026",

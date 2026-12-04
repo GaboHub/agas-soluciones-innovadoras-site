@@ -7,7 +7,7 @@ permalink: >-
   https://articulo.mercadolibre.cl/MLC-2435028841-hub-adaptador-tipo-c-6-en-1-hdmi-4k-x2-usb-pd-lector-sd-tf-gris-oscuro-_JM
 condicion: new
 precioReferencial: 12490
-fechaPrecio: '2026-11-26'
+fechaPrecio: '2026-12-04'
 resumen: >-
   Amplía al instante la conectividad de tu notebook, tablet o smartphone con
   este práctico HUB Adaptador Tipo C 6 en 1.  Diseñado con una resistente

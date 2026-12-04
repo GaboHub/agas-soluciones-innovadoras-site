@@ -29,7 +29,7 @@ test.describe('[sitio] Home', () => {
 
   test('Más reseñadas', async ({ page }) => {
     const conResenas = muestras.fichas
-      .filter((ficha) => (ficha.reviews?.cantidad ?? 0) > 0)
+      .filter((ficha) => !ficha.agotado && (ficha.reviews?.cantidad ?? 0) > 0)
       .sort(
         (a, b) =>
           b.reviews.cantidad - a.reviews.cantidad ||

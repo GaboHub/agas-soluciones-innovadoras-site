@@ -83,7 +83,7 @@ describe('resenas.json contenido', () => {
 
     expect(resenas.totalReviews).toBe(totalReviewsEsperado);
     expect(resenas.promedioGeneral).toBe(promedioEsperado);
-    expect(resenas.totalReviews).toBe(67);
-    expect(resenas.promedioGeneral).toBe(4.66);
+    expect(resenas.totalReviews).toBe(80);
+    expect(resenas.promedioGeneral).toBe(4.7);
   });
 });
